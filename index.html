@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program na míru místo Excelu pro řemeslníky | Pořadník</title>
+<meta name="description" content="Z vaší tabulky v Excelu uděláme jednoduchý program pro Windows na míru: zákazníci, zakázky, nabídky, faktury a sklad. Pro řemeslníky a malé firmy. Jednorázově od 10 000 Kč, data zůstávají u vás.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<!-- TODO po spuštění na doméně: <link rel="canonical" href="https://VASE-DOMENA.cz/"> a absolutní adresy u og:url a og:image -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:site_name" content="Pořadník">
+<meta property="og:title" content="Pořadník: program na míru místo Excelu pro řemeslníky">
+<meta property="og:description" content="Váš Excel zkopírujeme do jednoduchého programu a zautomatizujeme. Jednorázově od 10 000 Kč, bez měsíčních poplatků, data zůstávají ve vašem počítači.">
+<meta property="og:image" content="img/og-poradnik.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pořadník: Dělejte svou práci. Papírování nechte na nás.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fdf3df">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2301182d'/%3E%3Cpath d='M8 16l5 5 11-12' stroke='%231d7e02' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+<script type="application/ld+json" id="ld">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Pořadník: program na míru místo Excelu",
+  "serviceType": "Vývoj jednoduchých programů pro Windows na míru",
+  "description": "Z tabulky v Excelu, Wordu nebo z papírového sešitu uděláme jednoduchý program pro Windows podle zvyklostí zákazníka. Pro řemeslníky, živnostníky a malé firmy. Data zůstávají v počítači zákazníka.",
+  "provider": {
+   "@type": "Organization",
+   "name": "TMAI APPS",
+   "brand": {
+    "@type": "Brand",
+    "name": "Pořadník"
+   }
+  },
+  "areaServed": {
+   "@type": "Country",
+   "name": "Česká republika"
+  },
+  "audience": {
+   "@type": "BusinessAudience",
+   "audienceType": "Řemeslníci, živnostníci a malé firmy"
+  },
+  "offers": [
+   {
+    "@type": "Offer",
+    "name": "Základní pomocník",
+    "description": "Zkopírujeme jednu vaši tabulku do programu a zautomatizujeme ji. Pracujete po svém, jen bez opisování.",
+    "price": 10000,
+    "priceCurrency": "CZK"
+   },
+   {
+    "@type": "Offer",
+    "name": "Rozšířený pomocník",
+    "description": "Zkopírujeme víc vašich tabulek a propojíme je. Zákazníka zadáte jednou a objeví se všude.",
+    "price": 20000,
+    "priceCurrency": "CZK"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Kolik stojí program na míru?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Základní pomocník (jeden program z jedné vaší tabulky) stojí 10 000 Kč. Rozšířený pomocník (více propojených tabulek, například zákazníci, zakázky a nabídky) stojí 20 000 Kč. Platí se jednou, bez měsíčních poplatků. Pozdější úpravy stojí 1 500 až 5 000 Kč podle složitosti. Ceny jsou zatím orientační."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Pro koho je Pořadník určený?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Pro řemeslníky, živnostníky a malé firmy, které dnes vedou zákazníky, zakázky, nabídky nebo sklad v Excelu, ve Wordu nebo na papíře. Například truhláře, topenáře, elektrikáře, stavaře, údržbáře nebo servisní techniky."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Čím se liší od hotového programu nebo aplikace z internetu?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Hotový program vás nutí pracovat podle něj. My děláme opak: zkopírujeme vaši tabulku, vaše názvy a postupy a jen je zautomatizujeme. Každý program je originál a běží ve vašem počítači."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Je to online CRM nebo systém napojený na účetnictví?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Ne. Jsou to jednoduché programy pro Windows, které běží u vás v počítači. Nejsou propojené s účetnictvím ani s internetovými systémy. Jsou určené pro živnostníky a malé firmy, které dnes pracují s papírem, Excelem a Wordem. Pro velké firmy s desítkami zaměstnanců nejsou."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Potřebuji k používání internet?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Ne. Aplikace běží přímo ve vašem počítači a pro běžnou práci internet nepotřebuje. Připojení se může hodit jen při stahování programu nebo aktualizace."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Kde jsou uložena moje data?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Lokálně, na vašem počítači nebo na vašem vlastním firemním úložišti (například na síťovém disku). Nepotřebujeme je ukládat na našich serverech."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Platím každý měsíc?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Ne. Licenci kupujete jednou a k zakoupené verzi programu ji máte bez časového omezení. Žádné povinné měsíční poplatky za používání neexistují."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Mohu aplikaci používat na více počítačích?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Podmínky počtu zařízení upřesníme u každé aplikace. Základní licence počítá s používáním ve vaší firmě, rozšíření na více počítačů je věc domluvy. (Podmínky se před spuštěním prodeje doplní.)"
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Musím se učit nové postupy?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Ne, a to je hlavní myšlenka. Program upravíme podle toho, jak pracujete dnes: s vašimi pojmy, sloupci a podobou nabídek. Rozsah úprav se vždy domluví předem."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Co když potřebuji novou funkci?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Napište nám. Úpravy a doplnění děláme podle složitosti za 1 500 až 5 000 Kč. Cenu uslyšíte předem."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Jak probíhá aktualizace?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Aktualizace jsou dobrovolné. Používáte zakoupenou verzi, dokud chcete. Pokud si novější verzi přejete, nabídneme vám ji za dohodnutých podmínek."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Co když změním počítač?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Program nainstalujete na nový počítač a přenesete do něj soubor s daty. Postup vám v případě potřeby poradíme."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Jak funguje zálohování?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Data jsou běžné soubory ve vámi zvolené složce. O zálohování si rozhodujete sami, například kopií na externí disk nebo na firemní úložiště. Doporučení k zálohování vám rádi předáme."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Poskytujete technickou podporu?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Ano, jako dobrovolnou placenou službu. Rozsah a cena podpory budou upřesněny před spuštěním prodeje."
+    }
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+<header class="site-header" id="top">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Pořadník, úvod"><img class="logo-img" src="img/logo-poradnik-hlava.svg" alt="Pořadník" width="200" height="53"></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Otevřít menu"><span></span><span></span><span></span></button>
+    <nav id="menu" class="menu" aria-label="Hlavní navigace">
+      <a href="#excel">Váš Excel</a>
+      <a href="#prax">Příklady</a>
+      <a href="#katalog">Ceník</a>
+      <a href="#data">Vaše data</a>
+      <a href="#faq">Otázky</a>
+      <a class="btn btn-small" href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main id="obsah">
+
+<!-- HERO -->
+<section class="hero2">
+  <div class="h2-grid">
+    <img class="h2-img left" src="img/hero-pred.png" width="432" height="432" alt="Řemeslník zavalený papíry a tabulkami v Excelu">
+    <div class="h2-text">
+      <h1>Dělejte svou práci. <span>Papírování nechte na nás.</span></h1>
+      <p class="lead">Váš Excel zkopírujeme do jednoduchého programu na míru a zautomatizujeme. Víc času na řemeslo, míň papírů.</p>
+      <div class="cta">
+        <a class="btn" href="#katalog">Co to stojí &rarr;</a>
+        <a class="btn btn-ghost" href="#na-miru">Potřebuji program na míru</a>
+      </div>
+      <svg class="h2-arrow" viewBox="0 0 300 70" aria-hidden="true"><path d="M5 55 C80 75 190 70 275 22" fill="none" stroke="#f9b21d" stroke-width="7" stroke-linecap="round"/><path d="M252 14 L280 20 L268 46" fill="none" stroke="#f9b21d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <img class="h2-img right" src="img/hero-po.png" width="516" height="432" alt="Spokojený řemeslník u počítače s přehledem zakázek">
+  </div>
+</section>
+
+<section class="strip" aria-label="Hlavní výhody">
+  <div class="wrap strip-grid">
+    <div class="strip-item"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#0d2b55" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Data zůstávají u vás</b><span>Žádný povinný cloud.</span></div></div>
+    <div class="strip-item"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#0d2b55" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8c-3 0-5 2-5 4s2 4 5 4c4 0 6-8 10-8 3 0 5 2 5 4s-2 4-5 4c-4 0-6-8-10-8z" transform="translate(0 0)"/></svg><div><b>Jednou koupíte</b><span>Používáte napořád.</span></div></div>
+    <div class="strip-item"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#0d2b55" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a1.5 1.5 0 013 0v5m0-1a1.5 1.5 0 013 0v2m0-1a1.5 1.5 0 013 0v5a6 6 0 01-6 6h-1a6 6 0 01-5-3l-2-3a1.5 1.5 0 012-2l2 2"/></svg><div><b>Pracujete po svém</b><span>Program se přizpůsobí vám.</span></div></div>
+    <div class="strip-item"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#0d2b55" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><div><b>Pro vaše řemeslo</b><span>Jen to, co opravdu potřebujete.</span></div></div>
+  </div>
+</section>
+
+<!-- EXCEL -->
+<section class="section" id="excel">
+  <div class="wrap">
+    <h2>Evidence v Excelu: takhle to dnes asi vypadá</h2>
+    <p class="section-lead">Kopie kopie, chyby ve vzorcích, soubor zamčený kolegou a pořád dokola to samé. Klikejte na listy. Žlutě je to, co píšete podruhé.</p>
+    <div class="xl" id="xl">
+      <div class="xl-top"><span class="xl-logo">X</span><span id="xlFile"></span></div>
+      <div class="xl-warn"><b>!</b> <span id="xlWarn"></span></div>
+      <div class="xl-formula"><span>fx</span><i id="xlHint"><b class="lg y"></b> už jednou psáno &nbsp; <b class="lg r"></b> na co se zapomnělo &nbsp; <b class="lg g"></b> hotovo &nbsp; <b class="lg o"></b> čeká</i></div>
+      <div class="xl-scroll"><table id="xlTable"></table></div>
+      <div class="xl-tabs" role="tablist" aria-label="Listy sešitu" id="xlTabs"></div>
+      <div class="xl-status" id="xlStatus"></div>
+    </div>
+    <p class="xl-count" id="xlCount" role="status"></p>
+    <p class="big-line">Nemusíte se nic učit od nuly. Váš Excel zkopírujeme a zautomatizujeme. <b>Program si pamatuje za vás.</b></p>
+  </div>
+</section>
+
+<!-- PŘÍKLADY Z PRAXE -->
+<section class="section warm" id="prax">
+  <div class="wrap">
+    <h2>Z Excelu do programu na míru</h2>
+    <p class="section-lead">Tři příklady z praxe. Každý začal jako tabulka a každý je ušitý přesně podle toho, jak se v ní pracovalo.</p>
+    <div class="praxe" id="praxe"><!--PRE--><article class="praxe-card"><div class="pr-banner pb-kartoteka"><svg viewBox="0 0 220 160" aria-hidden="true"><defs><filter id="kblur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="4"></feGaussianBlur></filter><linearGradient id="kw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset="1" stop-color="#e3ebf6"></stop></linearGradient><linearGradient id="kb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb3ff"></stop><stop offset="1" stop-color="#2563eb"></stop></linearGradient><linearGradient id="kl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8cbff"></stop><stop offset="1" stop-color="#4f8ef0"></stop></linearGradient><linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb31a"></stop><stop offset="1" stop-color="#166400"></stop></linearGradient></defs>
+<ellipse cx="112" cy="142" rx="84" ry="7" fill="#01182d" opacity=".22" filter="url(#kblur)"></ellipse>
+<rect x="38" y="36" width="124" height="94" rx="13" fill="#9fb0c8"></rect>
+<rect x="33" y="30" width="124" height="94" rx="13" fill="url(#kw)" stroke="#01182d" stroke-width="3"></rect>
+<rect x="40" y="35" width="110" height="12" rx="6" fill="#fff" opacity=".8"></rect>
+<rect x="82" y="20" width="30" height="20" rx="6" fill="#1d4ed8"></rect>
+<rect x="80" y="16" width="30" height="20" rx="6" fill="url(#kb)" stroke="#01182d" stroke-width="3"></rect>
+<circle cx="95" cy="25" r="3.5" fill="#fff"></circle>
+<rect x="49" y="55" width="40" height="46" rx="7" fill="#9fb0c8"></rect>
+<rect x="46" y="52" width="40" height="46" rx="7" fill="#e8f1ff" stroke="#01182d" stroke-width="2.5"></rect>
+<circle cx="66" cy="69" r="9" fill="url(#kb)"></circle><circle cx="63" cy="66" r="3" fill="#fff" opacity=".5"></circle>
+<path d="M51 96c2-10 8-14 15-14s13 4 15 14z" fill="url(#kb)"></path>
+<rect x="96" y="58" width="46" height="7" rx="3.5" fill="#01182d"></rect>
+<rect x="96" y="73" width="36" height="6" rx="3" fill="url(#kl)"></rect>
+<rect x="96" y="86" width="42" height="6" rx="3" fill="url(#kl)"></rect>
+<circle cx="186" cy="64" r="17" fill="url(#kl)" stroke="#01182d" stroke-width="3"></circle>
+<ellipse cx="180" cy="57" rx="6" ry="4" fill="#fff" opacity=".55"></ellipse>
+<path d="M159 122c2-21 13-31 27-31s25 10 27 31z" fill="url(#kl)" stroke="#01182d" stroke-width="3" stroke-linejoin="round"></path>
+<path d="M168 110c3-9 9-13 15-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".45"></path>
+<circle cx="151" cy="122" r="16" fill="url(#kg)" stroke="#fff" stroke-width="3.5"></circle>
+<ellipse cx="146" cy="115" rx="6" ry="3.5" fill="#fff" opacity=".35"></ellipse>
+<path d="M144 122l5 5 9-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg></div><h3>Kartotéka zákazníků</h3><div class="pr-before"><span class="pr-x">X</span><div><small>Dříve</small>Jedna velká tabulka. Špatně se v ní hledalo a poznámky ležely jinde.</div></div><div class="pr-arrow" aria-hidden="true">↓</div><div class="pr-thumb"><div class="win win-kart2" style="--t:#2563eb"><div class="win-title"><img class="win-ico" src="img/znak-poradnik.svg" alt="" width="14" height="16"><span>Kartotéka zákazníků - ukázka</span><img class="win-brand" src="img/logo-poradnik-hlava.svg" alt="" width="46" height="12"><span class="win-ctl"><i></i><i></i><i></i></span></div><div class="k2"><div class="k2-rail"><span class="on"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zm-7 8c1-4 4-6 7-6s6 2 7 6"></path></svg></span><span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4M10 12h5M10 16h5"></path></svg></span><span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"></path><path d="M10 20a2 2 0 004 0"></path></svg></span><span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M18.4 5.6l-2 2M7.6 16.4l-2 2"></path></svg></span></div><div class="k2-main"><div class="k2-top"><span class="k2-search">⌕ Hledat zákazníka…</span><span class="k2-chip">Všichni <b>128</b></span><span class="k2-chip amber">Čeká <b>5</b></span><span class="k2-chip green">Hotovo</span></div><div class="k2-split"><div class="k2-list"><div class="k2-row on"><i style="--c:#2563eb">SD</i><span><b>Stavby Dvořák s.r.o.</b><small class="pill amber">čeká na schválení</small></span></div><div class="k2-row"><i style="--c:#d97706">KT</i><span><b>Kovář Tomáš</b><small class="pill red">zavolat zpět</small></span></div><div class="k2-row"><i style="--c:#0f9d7a">BS</i><span><b>BD Slunce</b><small class="pill green">hotovo</small></span></div><div class="k2-row"><i style="--c:#7c3aed">RH</i><span><b>Reality Haná</b><small class="pill blue">nová</small></span></div></div><div class="k2-card"><div class="k2-head"><b>Stavby Dvořák s.r.o.</b><span class="k2-star">★ stálý</span></div><div class="k2-meta"><span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A17 17 0 013 6a2 2 0 012-2z"></path></svg> 602 000 222</span><span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3z"></path><path d="M3 6l9 7 9-7"></path></svg> info@dvorak.example</span></div><div class="k2-tl"><div class="k2-ev amber"><b>Jana · 10:32</b><span>Stav: čeká na schválení</span></div><div class="k2-ev blue"><b>Petr · včera</b><span>Telefonát, ptá se na termín</span></div><div class="k2-ev green"><b>Jana · 3. 11.</b><span>Nabídka odeslána</span></div></div></div></div></div></div></div></div><small class="pr-now">Dnes</small><ul class="pr-list"><li>Hledání za zlomek vteřiny</li><li>U zákazníka historie poznámek (kdo a kdy)</li><li>Údaje se doplní z hotových nabídek (PDF)</li><li>Každý má své přihlášení a svá práva</li></ul></article><article class="praxe-card"><div class="pr-banner pb-nabidky"><svg viewBox="0 0 220 160" aria-hidden="true"><defs><filter id="nblur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="4"></feGaussianBlur></filter><linearGradient id="nw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset="1" stop-color="#e6ecf5"></stop></linearGradient><linearGradient id="nc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9d7ff"></stop><stop offset="1" stop-color="#5b9bf0"></stop></linearGradient><linearGradient id="ny" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36b"></stop><stop offset="1" stop-color="#f59e0b"></stop></linearGradient><linearGradient id="nbl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b82f6"></stop><stop offset="1" stop-color="#1d4ed8"></stop></linearGradient></defs>
+<ellipse cx="112" cy="146" rx="82" ry="7" fill="#01182d" opacity=".22" filter="url(#nblur)"></ellipse>
+<g transform="rotate(-6 95 78)">
+<rect x="48" y="20" width="108" height="122" rx="9" fill="#c9d3e2"></rect>
+<rect x="42" y="14" width="108" height="122" rx="9" fill="url(#nw)" stroke="#01182d" stroke-width="3"></rect>
+<rect x="48" y="19" width="96" height="10" rx="5" fill="#fff" opacity=".9"></rect>
+<text x="55" y="44" font-family="Segoe UI,Arial,sans-serif" font-weight="800" font-size="17" fill="#01182d">NABÍDKA</text>
+<rect x="55" y="51" width="80" height="6" rx="3" fill="url(#nbl)"></rect>
+<rect x="55" y="67" width="72" height="5" rx="2.5" fill="#cbd5e1"></rect>
+<rect x="55" y="79" width="62" height="5" rx="2.5" fill="#cbd5e1"></rect>
+<rect x="55" y="91" width="70" height="5" rx="2.5" fill="#cbd5e1"></rect>
+<rect x="55" y="112" width="42" height="7" rx="3.5" fill="#01182d"></rect>
+</g>
+<rect x="131" y="68" width="58" height="78" rx="11" fill="#2c5fa8"></rect>
+<rect x="126" y="62" width="58" height="78" rx="11" fill="url(#nc)" stroke="#01182d" stroke-width="3"></rect>
+<rect x="131" y="66" width="46" height="7" rx="3.5" fill="#fff" opacity=".45"></rect>
+<rect x="136" y="75" width="38" height="16" rx="3" fill="#eef6ff" stroke="#01182d" stroke-width="2.2"></rect>
+<text x="170" y="87" text-anchor="end" font-family="Consolas,monospace" font-weight="700" font-size="10" fill="#01182d">44 800</text>
+<rect x="136" y="100" width="11" height="9" rx="2.5" fill="#1e4f99"></rect><rect x="136" y="98" width="11" height="9" rx="2.5" fill="#fff" stroke="#01182d" stroke-width="1.8"></rect><rect x="151" y="100" width="11" height="9" rx="2.5" fill="#1e4f99"></rect><rect x="151" y="98" width="11" height="9" rx="2.5" fill="#fff" stroke="#01182d" stroke-width="1.8"></rect><rect x="166" y="100" width="11" height="9" rx="2.5" fill="#1e4f99"></rect><rect x="166" y="98" width="11" height="9" rx="2.5" fill="#fff" stroke="#01182d" stroke-width="1.8"></rect><rect x="136" y="114" width="11" height="9" rx="2.5" fill="#1e4f99"></rect><rect x="136" y="112" width="11" height="9" rx="2.5" fill="#fff" stroke="#01182d" stroke-width="1.8"></rect><rect x="151" y="114" width="11" height="9" rx="2.5" fill="#1e4f99"></rect><rect x="151" y="112" width="11" height="9" rx="2.5" fill="#fff" stroke="#01182d" stroke-width="1.8"></rect><rect x="166" y="114" width="11" height="23" rx="2.5" fill="#1e4f99"></rect><rect x="166" y="112" width="11" height="23" rx="2.5" fill="url(#ny)" stroke="#01182d" stroke-width="1.8"></rect><rect x="136" y="128" width="26" height="9" rx="2.5" fill="#1e4f99"></rect><rect x="136" y="126" width="26" height="9" rx="2.5" fill="#fff" stroke="#01182d" stroke-width="1.8"></rect>
+</svg></div><h3>Cenové nabídky</h3><div class="pr-before"><span class="pr-x">X</span><div><small>Dříve</small>Nabídky ve Wordu a v Excelu. Ceny se počítaly ručně.</div></div><div class="pr-arrow" aria-hidden="true">↓</div><div class="pr-thumb"><div class="win win-builder" style="--t:#0f9d7a"><div class="win-title"><img class="win-ico" src="img/znak-poradnik.svg" alt="" width="14" height="16"><span>Nabídky - ukázka</span><img class="win-brand" src="img/logo-poradnik-hlava.svg" alt="" width="46" height="12"><span class="win-ctl"><i></i><i></i><i></i></span></div><div class="bd"><div class="bd-top"><span><b>Nová nabídka</b> · Novák Jan</span><span class="bd-pdf">Vytvořit PDF ↓</span></div><div class="bd-split"><div class="bd-cat"><div class="bd-h">Váš ceník</div><div class="bd-item"><span>Kotel 24 kW<small>28 000 Kč</small></span><i>+</i></div><div class="bd-item"><span>Potrubí a fitinky<small>4 600 Kč</small></span><i>+</i></div><div class="bd-item hot"><span>Montáž<small>800 Kč/h</small></span><i>+</i></div><div class="bd-item"><span>Revize<small>1 500 Kč</small></span><i>+</i></div></div><div class="bd-quote"><div class="bd-h">Nabídka</div><div class="bd-line"><span>Kotel 24 kW</span><span class="bd-qty"><i>−</i>1<i>+</i></span><b>28 000</b></div><div class="bd-line"><span>Potrubí a fitinky</span><span class="bd-qty"><i>−</i>1<i>+</i></span><b>4 600</b></div><div class="bd-line"><span>Montáž</span><span class="bd-qty"><i>−</i>10<i>+</i></span><b>8 000</b></div><div class="bd-sum"><span class="bd-disc">Sleva 5 %</span><span class="bd-total">38 570 Kč</span></div><div class="bd-paper"><i></i></div></div></div></div></div></div><small class="pr-now">Dnes</small><ul class="pr-list"><li>Nabídka z vašeho ceníku</li><li>Program sám počítá ceny a slevy</li><li>Hotové PDF jedním kliknutím</li><li>Více ceníků a varianty nabídky</li></ul></article><article class="praxe-card"><div class="pr-banner pb-sklad"><svg viewBox="0 0 220 160" aria-hidden="true"><defs><filter id="sblur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="4"></feGaussianBlur></filter><linearGradient id="sw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset="1" stop-color="#e6ecf5"></stop></linearGradient><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb31a"></stop><stop offset="1" stop-color="#166400"></stop></linearGradient></defs>
+<ellipse cx="104" cy="150" rx="86" ry="7" fill="#01182d" opacity=".22" filter="url(#sblur)"></ellipse>
+<polygon points="22,128 36,119.6 186,119.6 172,128" fill="#ddb07a" stroke="#01182d" stroke-width="2.5" stroke-linejoin="round"></polygon><polygon points="172,128 186,119.6 186,129.6 172,138" fill="#9c6a33" stroke="#01182d" stroke-width="2.5" stroke-linejoin="round"></polygon><rect x="22" y="128" width="150" height="10" fill="#c48d4b" stroke="#01182d" stroke-width="2.5" stroke-linejoin="round"></rect>
+<rect x="30" y="138" width="16" height="8" fill="#9c6a33" stroke="#01182d" stroke-width="2.5"></rect>
+<rect x="89" y="138" width="16" height="8" fill="#9c6a33" stroke="#01182d" stroke-width="2.5"></rect>
+<rect x="148" y="138" width="16" height="8" fill="#9c6a33" stroke="#01182d" stroke-width="2.5"></rect>
+<polygon points="28,86 40,78.8 102,78.8 90,86" fill="#f5d19b" stroke="#01182d" stroke-width="2.5" stroke-linejoin="round"></polygon><polygon points="90,86 102,78.8 102,120.8 90,128" fill="#c58f45" stroke="#01182d" stroke-width="2.5" stroke-linejoin="round"></polygon><rect x="28" y="86" width="62" height="42" fill="#e6b26a" stroke="#01182d" stroke-width="2.5" stroke-linejoin="round"></rect><rect x="53.0" y="86" width="12" height="15.96" fill="#fbe6bf" opacity=".9"></rect><polygon points="53.0,86 65.0,78.8 77.0,78.8 65.0,86" fill="#fbe6bf" opacity=".9"></polygon><rect x="31" y="89" width="21.7" height="4" rx="2" fill="#fff" opacity=".35"></rect>
+<polygon points="92,86 104,78.8 166,78.8 154,86" fill="#f5d19b" stroke="#01182d" stroke-width="2.5" stroke-linejoin="round"></polygon><polygon points="154,86 166,78.8 166,120.8 154,128" fill="#c58f45" stroke="#01182d" stroke-width="2.5" stroke-linejoin="round"></polygon><rect x="92" y="86" width="62" height="42" fill="#e6b26a" stroke="#01182d" stroke-width="2.5" stroke-linejoin="round"></rect><rect x="117.0" y="86" width="12" height="15.96" fill="#fbe6bf" opacity=".9"></rect><polygon points="117.0,86 129.0,78.8 141.0,78.8 129.0,86" fill="#fbe6bf" opacity=".9"></polygon><rect x="95" y="89" width="21.7" height="4" rx="2" fill="#fff" opacity=".35"></rect>
+<polygon points="58,44 70,36.8 132,36.8 120,44" fill="#f8dba8" stroke="#01182d" stroke-width="2.5" stroke-linejoin="round"></polygon><polygon points="120,44 132,36.8 132,78.8 120,86" fill="#c99349" stroke="#01182d" stroke-width="2.5" stroke-linejoin="round"></polygon><rect x="58" y="44" width="62" height="42" fill="#ecbc78" stroke="#01182d" stroke-width="2.5" stroke-linejoin="round"></rect><rect x="83.0" y="44" width="12" height="15.96" fill="#fbe6bf" opacity=".9"></rect><polygon points="83.0,44 95.0,36.8 107.0,36.8 95.0,44" fill="#fbe6bf" opacity=".9"></polygon><rect x="61" y="47" width="21.7" height="4" rx="2" fill="#fff" opacity=".35"></rect>
+<g transform="rotate(9 186 66)">
+<rect x="164" y="24" width="48" height="64" rx="6" fill="#c9d3e2"></rect>
+<rect x="160" y="20" width="48" height="64" rx="6" fill="url(#sw)" stroke="#01182d" stroke-width="3"></rect>
+<rect x="168" y="31" width="30" height="5" rx="2.5" fill="#01182d"></rect>
+<rect x="168" y="43" width="26" height="4" rx="2" fill="#cbd5e1"></rect>
+<rect x="168" y="53" width="30" height="4" rx="2" fill="#cbd5e1"></rect>
+<text x="168" y="75" font-family="Segoe UI,Arial,sans-serif" font-weight="800" font-size="12" fill="#1d7e02">Kč</text>
+<circle cx="198" cy="71" r="7" fill="url(#sg)" stroke="#fff" stroke-width="2"></circle>
+<path d="M194.5 71l2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+</g>
+</svg></div><h3>Faktury a sklad</h3><div class="pr-before"><span class="pr-x">X</span><div><small>Dříve</small>Sdílená tabulka s fakturami a zvlášť sklad.</div></div><div class="pr-arrow" aria-hidden="true">↓</div><div class="pr-thumb"><div class="win win-dash" style="--t:#1f8a5b"><div class="win-title"><img class="win-ico" src="img/znak-poradnik.svg" alt="" width="14" height="16"><span>Faktury a sklad - ukázka</span><img class="win-brand" src="img/logo-poradnik-hlava.svg" alt="" width="46" height="12"><span class="win-ctl"><i></i><i></i><i></i></span></div><div class="ds"><div class="ds-kpis"><div class="ds-k green"><small>Zaplaceno</small><b>186 400</b></div><div class="ds-k amber"><small>Čeká</small><b>42 000</b></div><div class="ds-k red"><small>Po splatnosti</small><b>3 200</b></div></div><div class="ds-mid"><div class="ds-chart"><small>Tržby po měsících</small><div class="ds-bars"><span class=""><i style="height:53%"></i><em>čer</em></span><span class=""><i style="height:72%"></i><em>čvc</em></span><span class=""><i style="height:43%"></i><em>srp</em></span><span class=""><i style="height:89%"></i><em>zář</em></span><span class=""><i style="height:81%"></i><em>říj</em></span><span class="now"><i style="height:100%"></i><em>lis</em></span></div></div><div class="ds-qr"><svg viewBox="-1 -1 13 13" width="74" height="74" shape-rendering="crispEdges"><rect x="-1" y="-1" width="13" height="13" fill="#fff"></rect><g fill="#01182d"><rect x="0" y="0" width="1" height="1"></rect><rect x="1" y="0" width="1" height="1"></rect><rect x="2" y="0" width="1" height="1"></rect><rect x="4" y="0" width="1" height="1"></rect><rect x="5" y="0" width="1" height="1"></rect><rect x="8" y="0" width="1" height="1"></rect><rect x="9" y="0" width="1" height="1"></rect><rect x="10" y="0" width="1" height="1"></rect><rect x="0" y="1" width="1" height="1"></rect><rect x="2" y="1" width="1" height="1"></rect><rect x="8" y="1" width="1" height="1"></rect><rect x="10" y="1" width="1" height="1"></rect><rect x="0" y="2" width="1" height="1"></rect><rect x="1" y="2" width="1" height="1"></rect><rect x="2" y="2" width="1" height="1"></rect><rect x="7" y="2" width="1" height="1"></rect><rect x="8" y="2" width="1" height="1"></rect><rect x="9" y="2" width="1" height="1"></rect><rect x="10" y="2" width="1" height="1"></rect><rect x="0" y="3" width="1" height="1"></rect><rect x="2" y="3" width="1" height="1"></rect><rect x="3" y="3" width="1" height="1"></rect><rect x="4" y="3" width="1" height="1"></rect><rect x="3" y="4" width="1" height="1"></rect><rect x="10" y="4" width="1" height="1"></rect><rect x="0" y="5" width="1" height="1"></rect><rect x="3" y="5" width="1" height="1"></rect><rect x="5" y="5" width="1" height="1"></rect><rect x="6" y="5" width="1" height="1"></rect><rect x="7" y="5" width="1" height="1"></rect><rect x="6" y="6" width="1" height="1"></rect><rect x="2" y="7" width="1" height="1"></rect><rect x="3" y="7" width="1" height="1"></rect><rect x="6" y="7" width="1" height="1"></rect><rect x="8" y="7" width="1" height="1"></rect><rect x="9" y="7" width="1" height="1"></rect><rect x="10" y="7" width="1" height="1"></rect><rect x="0" y="8" width="1" height="1"></rect><rect x="1" y="8" width="1" height="1"></rect><rect x="2" y="8" width="1" height="1"></rect><rect x="9" y="8" width="1" height="1"></rect><rect x="0" y="9" width="1" height="1"></rect><rect x="2" y="9" width="1" height="1"></rect><rect x="5" y="9" width="1" height="1"></rect><rect x="6" y="9" width="1" height="1"></rect><rect x="9" y="9" width="1" height="1"></rect><rect x="0" y="10" width="1" height="1"></rect><rect x="1" y="10" width="1" height="1"></rect><rect x="2" y="10" width="1" height="1"></rect></g></svg><small>QR platba</small></div></div><div class="ds-list"><div class="ds-row"><b>2026-0031</b><span>Procházka</span><span>3 200</span><small class="pill red">po splatnosti</small></div><div class="ds-row"><b>2026-0032</b><span>Novák</span><span>42 000</span><small class="pill amber">čeká</small></div><div class="ds-row"><b>2026-0030</b><span>BD Slunce</span><span>120 000</span><small class="pill green">zaplaceno</small></div></div></div></div></div><small class="pr-now">Dnes</small><ul class="pr-list"><li>Faktury, zálohy a dobropisy</li><li>QR kód pro platbu</li><li>Částečné platby a hlídání splatnosti</li><li>Sklad propojený s fakturou</li><li>Export pro účetní</li></ul></article><!--/PRE--></div>
+    <p class="big-line">Žádná šablona, které byste se museli přizpůsobit. <b>Každý program je originál.</b></p>
+  </div>
+</section>
+
+<!-- OBOR -->
+<section class="section" id="obor">
+  <div class="wrap">
+    <h2>Co by váš program dělal za vás</h2>
+    <p class="section-lead">Vyberte, co děláte.</p>
+    <div class="chips trade-chips" id="chips" role="group" aria-label="Vyberte obor"></div>
+    <div class="obor-grid">
+      <div class="trade-stage">
+        <div class="trade-win" id="tradeMock" aria-live="polite"></div>
+        <div class="trade-notes" id="tradeNotes"></div>
+      </div>
+      <div class="flow">
+        <h3>S Pořadníkem to půjde takhle</h3>
+        <ol id="tradeFlow"></ol>
+        <p class="fine">Příklad, co může program umět. Ušijeme ho podle toho, jak pracujete vy.</p>
+      </div>
+    </div>
+
+    <div class="calc" id="kalkulacka">
+      <div class="calc-in">
+        <h3>Kolik vás dnes stojí papírování?</h3>
+        <label for="rH">Hodin týdně na papíry <output id="cH"></output></label>
+        <input type="range" id="rH" min="1" max="20" value="5">
+        <label for="rR">Kolik si účtujete za hodinu <output id="cR"></output></label>
+        <input type="range" id="rR" min="200" max="1500" step="50" value="600">
+        <label for="rP">O kolik méně papírování čekáte (váš odhad) <output id="cP"></output></label>
+        <input type="range" id="rP" min="10" max="90" step="5" value="50">
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <small>Papírování vás ročně stojí</small>
+        <b id="oYear"></b>
+        <small>Když ubude o <span id="oP"></span>, získáte ročně zpět</small>
+        <b class="big" id="oSave"></b>
+        <div class="calc-ret" id="oRet"></div>
+        <p class="fine light">Orientační výpočet z vašich čísel (46 pracovních týdnů v roce). Nejde o slib úspory.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section class="section alt" id="jednou">
+  <div class="wrap">
+    <h2>Zákazníka napíšete jen jednou</h2>
+    <p class="section-lead">Vyberte zákazníka a podívejte se.</p>
+    <div class="demo">
+      <div class="demo-pick">
+        <label for="demoClient">Zákazník</label>
+        <select id="demoClient"><option value="">Vyberte…</option></select>
+      </div>
+      <div class="demo-docs">
+        <div class="doc"><h3>Nabídka</h3><dl><dt>Zákazník</dt><dd data-d="n">………</dd><dt>Adresa</dt><dd data-d="a">………</dd><dt>Telefon</dt><dd data-d="t">………</dd><dt>Práce</dt><dd class="fixed">Výměna kotle</dd></dl></div>
+        <div class="doc"><h3>Zakázka</h3><dl><dt>Zákazník</dt><dd data-d="n">………</dd><dt>Telefon</dt><dd data-d="t">………</dd><dt>Termín</dt><dd class="fixed">20. 11.</dd><dt>Stav</dt><dd class="fixed">Probíhá</dd></dl></div>
+        <div class="doc"><h3>Servisní list</h3><dl><dt>Zákazník</dt><dd data-d="n">………</dd><dt>Adresa</dt><dd data-d="a">………</dd><dt>Příští kontrola</dt><dd class="fixed">za rok</dd></dl></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 KATALOG -->
+<section class="section" id="katalog">
+  <div class="wrap">
+    <h2>Ceník: dva pomocníci, jasné ceny</h2>
+    <p class="section-lead">Platíte jednou. Žádné měsíční poplatky.</p>
+    <div class="cards product-cards" id="products"><!--PRE--><article class="card product"><div class="pr-banner pb-kartoteka"><svg viewBox="0 0 220 160" aria-hidden="true"><defs><filter id="kblur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="4"></feGaussianBlur></filter><linearGradient id="kw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset="1" stop-color="#e3ebf6"></stop></linearGradient><linearGradient id="kb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb3ff"></stop><stop offset="1" stop-color="#2563eb"></stop></linearGradient><linearGradient id="kl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8cbff"></stop><stop offset="1" stop-color="#4f8ef0"></stop></linearGradient><linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb31a"></stop><stop offset="1" stop-color="#166400"></stop></linearGradient></defs>
+<ellipse cx="112" cy="142" rx="84" ry="7" fill="#01182d" opacity=".22" filter="url(#kblur)"></ellipse>
+<rect x="38" y="36" width="124" height="94" rx="13" fill="#9fb0c8"></rect>
+<rect x="33" y="30" width="124" height="94" rx="13" fill="url(#kw)" stroke="#01182d" stroke-width="3"></rect>
+<rect x="40" y="35" width="110" height="12" rx="6" fill="#fff" opacity=".8"></rect>
+<rect x="82" y="20" width="30" height="20" rx="6" fill="#1d4ed8"></rect>
+<rect x="80" y="16" width="30" height="20" rx="6" fill="url(#kb)" stroke="#01182d" stroke-width="3"></rect>
+<circle cx="95" cy="25" r="3.5" fill="#fff"></circle>
+<rect x="49" y="55" width="40" height="46" rx="7" fill="#9fb0c8"></rect>
+<rect x="46" y="52" width="40" height="46" rx="7" fill="#e8f1ff" stroke="#01182d" stroke-width="2.5"></rect>
+<circle cx="66" cy="69" r="9" fill="url(#kb)"></circle><circle cx="63" cy="66" r="3" fill="#fff" opacity=".5"></circle>
+<path d="M51 96c2-10 8-14 15-14s13 4 15 14z" fill="url(#kb)"></path>
+<rect x="96" y="58" width="46" height="7" rx="3.5" fill="#01182d"></rect>
+<rect x="96" y="73" width="36" height="6" rx="3" fill="url(#kl)"></rect>
+<rect x="96" y="86" width="42" height="6" rx="3" fill="url(#kl)"></rect>
+<circle cx="186" cy="64" r="17" fill="url(#kl)" stroke="#01182d" stroke-width="3"></circle>
+<ellipse cx="180" cy="57" rx="6" ry="4" fill="#fff" opacity=".55"></ellipse>
+<path d="M159 122c2-21 13-31 27-31s25 10 27 31z" fill="url(#kl)" stroke="#01182d" stroke-width="3" stroke-linejoin="round"></path>
+<path d="M168 110c3-9 9-13 15-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".45"></path>
+<circle cx="151" cy="122" r="16" fill="url(#kg)" stroke="#fff" stroke-width="3.5"></circle>
+<ellipse cx="146" cy="115" rx="6" ry="3.5" fill="#fff" opacity=".35"></ellipse>
+<path d="M144 122l5 5 9-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg><span class="tag">Základní verze</span></div><h3>Základní pomocník</h3><p class="benefit">Jeden jednoduchý program přesně pro vás</p><p>Zkopírujeme jednu vaši tabulku do programu a zautomatizujeme ji. Pracujete po svém, jen bez opisování.</p><ul class="ok-list"><li>Podle vašeho Excelu nebo sešitu</li><li>Vaše názvy a postupy, žádná šablona</li><li>Tisk a PDF</li></ul><div class="price"><span class="price-tag"><strong>10&nbsp;000&nbsp;Kč</strong><small>jednou a dost</small></span><small>orientační cena, žádné měsíční poplatky</small></div><a class="btn btn-full" href="#/aplikace/zakladni" data-open="zakladni">Podrobnosti</a></article><article class="card product product-2"><div class="pr-banner pb-nabidky"><svg viewBox="0 0 220 160" aria-hidden="true"><defs><filter id="nblur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="4"></feGaussianBlur></filter><linearGradient id="nw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset="1" stop-color="#e6ecf5"></stop></linearGradient><linearGradient id="nc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9d7ff"></stop><stop offset="1" stop-color="#5b9bf0"></stop></linearGradient><linearGradient id="ny" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36b"></stop><stop offset="1" stop-color="#f59e0b"></stop></linearGradient><linearGradient id="nbl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b82f6"></stop><stop offset="1" stop-color="#1d4ed8"></stop></linearGradient></defs>
+<ellipse cx="112" cy="146" rx="82" ry="7" fill="#01182d" opacity=".22" filter="url(#nblur)"></ellipse>
+<g transform="rotate(-6 95 78)">
+<rect x="48" y="20" width="108" height="122" rx="9" fill="#c9d3e2"></rect>
+<rect x="42" y="14" width="108" height="122" rx="9" fill="url(#nw)" stroke="#01182d" stroke-width="3"></rect>
+<rect x="48" y="19" width="96" height="10" rx="5" fill="#fff" opacity=".9"></rect>
+<text x="55" y="44" font-family="Segoe UI,Arial,sans-serif" font-weight="800" font-size="17" fill="#01182d">NABÍDKA</text>
+<rect x="55" y="51" width="80" height="6" rx="3" fill="url(#nbl)"></rect>
+<rect x="55" y="67" width="72" height="5" rx="2.5" fill="#cbd5e1"></rect>
+<rect x="55" y="79" width="62" height="5" rx="2.5" fill="#cbd5e1"></rect>
+<rect x="55" y="91" width="70" height="5" rx="2.5" fill="#cbd5e1"></rect>
+<rect x="55" y="112" width="42" height="7" rx="3.5" fill="#01182d"></rect>
+</g>
+<rect x="131" y="68" width="58" height="78" rx="11" fill="#2c5fa8"></rect>
+<rect x="126" y="62" width="58" height="78" rx="11" fill="url(#nc)" stroke="#01182d" stroke-width="3"></rect>
+<rect x="131" y="66" width="46" height="7" rx="3.5" fill="#fff" opacity=".45"></rect>
+<rect x="136" y="75" width="38" height="16" rx="3" fill="#eef6ff" stroke="#01182d" stroke-width="2.2"></rect>
+<text x="170" y="87" text-anchor="end" font-family="Consolas,monospace" font-weight="700" font-size="10" fill="#01182d">44 800</text>
+<rect x="136" y="100" width="11" height="9" rx="2.5" fill="#1e4f99"></rect><rect x="136" y="98" width="11" height="9" rx="2.5" fill="#fff" stroke="#01182d" stroke-width="1.8"></rect><rect x="151" y="100" width="11" height="9" rx="2.5" fill="#1e4f99"></rect><rect x="151" y="98" width="11" height="9" rx="2.5" fill="#fff" stroke="#01182d" stroke-width="1.8"></rect><rect x="166" y="100" width="11" height="9" rx="2.5" fill="#1e4f99"></rect><rect x="166" y="98" width="11" height="9" rx="2.5" fill="#fff" stroke="#01182d" stroke-width="1.8"></rect><rect x="136" y="114" width="11" height="9" rx="2.5" fill="#1e4f99"></rect><rect x="136" y="112" width="11" height="9" rx="2.5" fill="#fff" stroke="#01182d" stroke-width="1.8"></rect><rect x="151" y="114" width="11" height="9" rx="2.5" fill="#1e4f99"></rect><rect x="151" y="112" width="11" height="9" rx="2.5" fill="#fff" stroke="#01182d" stroke-width="1.8"></rect><rect x="166" y="114" width="11" height="23" rx="2.5" fill="#1e4f99"></rect><rect x="166" y="112" width="11" height="23" rx="2.5" fill="url(#ny)" stroke="#01182d" stroke-width="1.8"></rect><rect x="136" y="128" width="26" height="9" rx="2.5" fill="#1e4f99"></rect><rect x="136" y="126" width="26" height="9" rx="2.5" fill="#fff" stroke="#01182d" stroke-width="1.8"></rect>
+</svg><span class="tag">Rozšířená verze</span></div><h3>Rozšířený pomocník</h3><p class="benefit">Více věcí propojených dohromady</p><p>Zkopírujeme víc vašich tabulek a propojíme je. Zákazníka zadáte jednou a objeví se všude.</p><ul class="ok-list"><li>Více vašich tabulek propojených</li><li>Zákazník se doplní všude sám</li><li>Nabídky s výpočtem a PDF</li></ul><div class="price"><span class="price-tag"><strong>20&nbsp;000&nbsp;Kč</strong><small>jednou a dost</small></span><small>orientační cena, žádné měsíční poplatky</small></div><a class="btn btn-full" href="#/aplikace/rozsireny" data-open="rozsireny">Podrobnosti</a></article><!--/PRE--></div>
+    <div class="service" id="service"><!--PRE--><span class="svc-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="34" height="34" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9Z"></path></svg></span><div><h3>Úpravy a doplnění</h3><p>Chcete po čase něco přidat nebo změnit? Tiskopis, sloupec, import z Excelu, malou funkci. Cenu řekneme předem.</p></div><div class="service-price"><strong>1&nbsp;500&nbsp;Kč až 5&nbsp;000&nbsp;Kč</strong><small>podle složitosti, cena předem</small></div><!--/PRE--></div>
+    <div class="vs-row">
+      <p class="note-bad"><s>Program na míru jinde: desítky tisíc a k tomu každý měsíc poplatek</s></p>
+      <p class="big-line">U nás zaplatíte jednou. <b>Program je váš.</b></p>
+    </div>
+    <p class="fine">Ceny jsou orientační. Každý program se ušije individuálně a konečné podmínky doplníme před zahájením prodeje.</p>
+  </div>
+</section>
+
+<!-- 4 SROVNÁNÍ -->
+<section class="section warm" id="srovnani">
+  <div class="wrap">
+    <h2>Pořadník není CRM. Co jsme a co nejsme</h2>
+    <p class="section-lead">Jednoduchá první pomoc, ne velký systém.</p>
+    <div class="compare" id="compare"><!--PRE--><div class="cmp gen"><span class="cmp-stamp" aria-hidden="true">✕</span><h3>Čím nejsme</h3><ul><li>Online CRM systém</li><li>Napojení na účetnictví a e-shopy</li><li>Řešení pro firmy s desítkami zaměstnanců</li><li>Předplatné a měsíční poplatky</li></ul></div><span class="cmp-vs" aria-hidden="true">VS</span><div class="cmp our"><span class="cmp-stamp" aria-hidden="true">✓</span><h3>Čím jsme</h3><ul><li>První pomoc pro ty, kdo dnes jedou na papíru, Excelu a Wordu</li><li>Každý program je originál, žádná šablona</li><li>Kopie vašich zvyklostí, jen zautomatizovaná</li><li>Jednorázová cena a data u vás</li></ul></div><!--/PRE--></div>
+  </div>
+</section>
+
+<!-- 5 DATA -->
+<section class="section" id="data">
+  <div class="wrap data-grid">
+    <div>
+      <h2>Vaše data. Váš počítač. <span class="hl">Vaše kontrola.</span></h2>
+      <ul class="ok-list big">
+        <li>Program běží přímo ve vašem počítači.</li>
+        <li>Zákazníky a ceny nikdo cizí nevidí.</li>
+        <li>Kam se data uloží a jak se zálohují, rozhodujete vy.</li>
+      </ul>
+      <p class="fine">Nejde o stoprocentní ochranu. Hesla a zálohy zůstávají ve vaší péči, rádi poradíme.</p>
+    </div>
+    <figure class="diagram" aria-label="Schéma: data u vás v počítači, ne na cizích serverech">
+      <svg viewBox="0 0 520 330" role="img" aria-labelledby="dgT">
+        <title id="dgT">Vaše firma: počítač s daty u vás. Cizí servery: data u někoho jiného.</title>
+        <defs>
+          <filter id="dgb" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+          <linearGradient id="dgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6ff"/><stop offset="1" stop-color="#7fb3ff"/></linearGradient>
+          <linearGradient id="dgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fd13a"/><stop offset="1" stop-color="#1d7e02"/></linearGradient>
+        </defs>
+        <ellipse cx="170" cy="318" rx="150" ry="9" fill="#01182d" opacity=".18" filter="url(#dgb)"/>
+        <rect x="14" y="14" width="320" height="300" rx="18" fill="#c9d8c0"/>
+        <rect x="8" y="8" width="320" height="300" rx="18" fill="#fff" stroke="#1d7e02" stroke-width="3"/>
+        <rect x="24" y="22" width="92" height="28" rx="14" fill="#1d7e02"/>
+        <text x="70" y="41" text-anchor="middle" fill="#fff" font-size="14" font-weight="800" font-family="Segoe UI,Arial">U VÁS</text>
+        <rect x="45" y="76" width="150" height="100" rx="10" fill="#8aa0bd"/>
+        <rect x="40" y="70" width="150" height="100" rx="10" fill="#01182d"/>
+        <rect x="50" y="80" width="130" height="72" rx="4" fill="url(#dgS)"/>
+        <rect x="60" y="90" width="70" height="8" rx="4" fill="#01182d"/><rect x="60" y="106" width="100" height="6" rx="3" fill="#fff"/><rect x="60" y="118" width="90" height="6" rx="3" fill="#fff"/><rect x="60" y="130" width="80" height="6" rx="3" fill="#fff"/>
+        <rect x="100" y="170" width="30" height="12" fill="#01182d"/><rect x="72" y="182" width="86" height="9" rx="4" fill="#01182d"/>
+        <text x="40" y="216" fill="#01182d" font-size="14" font-weight="700" font-family="Segoe UI,Arial">Váš počítač</text>
+        <path d="M192 120 H232" stroke="#1d7e02" stroke-width="4" stroke-linecap="round"/>
+        <path d="M236 96 v52 a34 11 0 0 0 68 0 v-52" fill="url(#dgG)" stroke="#01182d" stroke-width="2.5"/>
+        <ellipse cx="270" cy="96" rx="34" ry="11" fill="#7fe05a" stroke="#01182d" stroke-width="2.5"/>
+        <path d="M236 122 a34 11 0 0 0 68 0" fill="none" stroke="#01182d" stroke-width="2"/>
+        <text x="270" y="182" text-anchor="middle" fill="#01182d" font-size="14" font-weight="700" font-family="Segoe UI,Arial">Vaše data</text>
+        <rect x="26" y="236" width="284" height="56" rx="10" fill="#fff4d6" stroke="#f9b21d" stroke-width="2"/>
+        <text x="42" y="260" fill="#01182d" font-size="13" font-family="Segoe UI,Arial">Záloha na váš disk,</text><text x="42" y="279" fill="#01182d" font-size="13" font-family="Segoe UI,Arial">kam chcete vy</text>
+        <g opacity=".8">
+          <path d="M385 80 a30 30 0 0 1 55 -14 a26 26 0 0 1 50 14 a22 22 0 0 1 -4 44 h-92 a22 22 0 0 1 -9 -44z" fill="#eef1f5" stroke="#8a97ab" stroke-width="2" stroke-dasharray="6 5"/>
+          <text x="372" y="160" fill="#5b6b82" font-size="14" font-weight="700" font-family="Segoe UI,Arial">CIZÍ SERVERY</text>
+          <text x="372" y="182" fill="#5b6b82" font-size="12" font-family="Segoe UI,Arial">Data u někoho</text><text x="372" y="198" fill="#5b6b82" font-size="12" font-family="Segoe UI,Arial">jiného</text>
+        </g>
+        <path d="M336 120 L372 120" stroke="#c00000" stroke-width="3" stroke-dasharray="4 4"/>
+        <g transform="translate(354 120)"><circle r="12" fill="#c00000"/><path d="M-5 -5 L5 5 M5 -5 L-5 5" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+        <text x="345" y="246" fill="#c00000" font-size="15" font-family="Segoe Print,Comic Sans MS,cursive" transform="rotate(-4 345 246)">Sem vaše data</text>
+        <text x="345" y="268" fill="#c00000" font-size="15" font-family="Segoe Print,Comic Sans MS,cursive" transform="rotate(-4 345 268)">neposíláme</text>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<!-- NA MÍRU -->
+<section class="section warm" id="na-miru">
+  <div class="wrap miru-box">
+    <img src="img/hero-po.png" width="516" height="432" alt="Spokojený řemeslník se opírá v křesle, papíry má hotové" loading="lazy">
+    <div>
+      <h2>Nenašli jste svůj případ?</h2>
+      <p class="lead">Každý pracuje trochu jinak. Popište nám to a ušijeme program na míru.</p>
+      <a class="btn" href="#kontakt" data-prefill="na-miru">Popsat, co potřebuji →</a>
+      <p class="hand miru-note">Stačí pár vět. Ozveme se a probereme to.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 NÁKUP -->
+<section class="section" id="nakup">
+  <div class="wrap">
+    <h2>Jak vznikne váš program</h2>
+    <p class="section-lead">Čtyři kroky. Bez složitostí a bez nového učení.</p>
+    <ol class="steps" id="steps"><!--PRE--><li><h3>Ukážete svůj Excel</h3><p>Tabulku, sešit nebo postup, jak dnes pracujete.</p></li><li><h3>Zkopírujeme a zautomatizujeme</h3><p>Program ušijeme podle vašich zvyklostí. Cenu znáte předem.</p></li><li><h3>Nainstalujete</h3><p>Do počítače s Windows. Poradíme.</p></li><li><h3>Pracujete po svém</h3><p>Zaplatíte jednou. Máte víc času na řemeslo.</p></li><!--/PRE--></ol>
+    <p class="fine">Objednávka je zatím prototyp. Platební brána není připojena, aplikace nejsou k prodeji.</p>
+  </div>
+</section>
+
+<!-- 9 FAQ -->
+<section class="section alt" id="faq">
+  <div class="wrap faq-grid">
+    <div class="faq-side">
+      <h2>Nejčastější otázky</h2>
+      <p class="section-lead">Nenašli jste odpověď? Napište nám, odpovíme po lidsku.</p>
+      <a class="btn btn-ghost" href="#kontakt">Zeptat se &rarr;</a>
+    </div>
+    <div id="faqList"><!--PRE--><details><summary>Kolik stojí program na míru?</summary><p>Základní pomocník (jeden program z jedné vaší tabulky) stojí 10 000 Kč. Rozšířený pomocník (více propojených tabulek, například zákazníci, zakázky a nabídky) stojí 20 000 Kč. Platí se jednou, bez měsíčních poplatků. Pozdější úpravy stojí 1 500 až 5 000 Kč podle složitosti. Ceny jsou zatím orientační.</p></details><details><summary>Pro koho je Pořadník určený?</summary><p>Pro řemeslníky, živnostníky a malé firmy, které dnes vedou zákazníky, zakázky, nabídky nebo sklad v Excelu, ve Wordu nebo na papíře. Například truhláře, topenáře, elektrikáře, stavaře, údržbáře nebo servisní techniky.</p></details><details><summary>Čím se liší od hotového programu nebo aplikace z internetu?</summary><p>Hotový program vás nutí pracovat podle něj. My děláme opak: zkopírujeme vaši tabulku, vaše názvy a postupy a jen je zautomatizujeme. Každý program je originál a běží ve vašem počítači.</p></details><details><summary>Je to online CRM nebo systém napojený na účetnictví?</summary><p>Ne. Jsou to jednoduché programy pro Windows, které běží u vás v počítači. Nejsou propojené s účetnictvím ani s internetovými systémy. Jsou určené pro živnostníky a malé firmy, které dnes pracují s papírem, Excelem a Wordem. Pro velké firmy s desítkami zaměstnanců nejsou.</p></details><details><summary>Potřebuji k používání internet?</summary><p>Ne. Aplikace běží přímo ve vašem počítači a pro běžnou práci internet nepotřebuje. Připojení se může hodit jen při stahování programu nebo aktualizace.</p></details><details><summary>Kde jsou uložena moje data?</summary><p>Lokálně, na vašem počítači nebo na vašem vlastním firemním úložišti (například na síťovém disku). Nepotřebujeme je ukládat na našich serverech.</p></details><details><summary>Platím každý měsíc?</summary><p>Ne. Licenci kupujete jednou a k zakoupené verzi programu ji máte bez časového omezení. Žádné povinné měsíční poplatky za používání neexistují.</p></details><details><summary>Mohu aplikaci používat na více počítačích?</summary><p>Podmínky počtu zařízení upřesníme u každé aplikace. Základní licence počítá s používáním ve vaší firmě, rozšíření na více počítačů je věc domluvy. (Podmínky se před spuštěním prodeje doplní.)</p></details><details><summary>Musím se učit nové postupy?</summary><p>Ne, a to je hlavní myšlenka. Program upravíme podle toho, jak pracujete dnes: s vašimi pojmy, sloupci a podobou nabídek. Rozsah úprav se vždy domluví předem.</p></details><details><summary>Co když potřebuji novou funkci?</summary><p>Napište nám. Úpravy a doplnění děláme podle složitosti za 1 500 až 5 000 Kč. Cenu uslyšíte předem.</p></details><details><summary>Jak probíhá aktualizace?</summary><p>Aktualizace jsou dobrovolné. Používáte zakoupenou verzi, dokud chcete. Pokud si novější verzi přejete, nabídneme vám ji za dohodnutých podmínek.</p></details><details><summary>Co když změním počítač?</summary><p>Program nainstalujete na nový počítač a přenesete do něj soubor s daty. Postup vám v případě potřeby poradíme.</p></details><details><summary>Jak funguje zálohování?</summary><p>Data jsou běžné soubory ve vámi zvolené složce. O zálohování si rozhodujete sami, například kopií na externí disk nebo na firemní úložiště. Doporučení k zálohování vám rádi předáme.</p></details><details><summary>Poskytujete technickou podporu?</summary><p>Ano, jako dobrovolnou placenou službu. Rozsah a cena podpory budou upřesněny před spuštěním prodeje.</p></details><!--/PRE--></div>
+  </div>
+</section>
+
+<!-- 10 KONTAKT -->
+<section class="section" id="kontakt">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Napište nám</h2>
+      <p class="section-lead">Napište po lidsku, co vás zdržuje.</p>
+      <p class="contact-lines">
+        E-mail: <span data-contact="email"></span><br>
+        Telefon: <span data-contact="phone"></span><br>
+        <span data-contact="company"></span>
+      </p>
+    </div>
+    <form id="contactForm" novalidate>
+      <div class="notice small" role="note">Prototyp: odeslání je pouze demonstrační. Zpráva se nikam neodesílá.</div>
+      <div class="field"><label for="f-name">Jméno *</label><input id="f-name" name="name" autocomplete="name" required><span class="err" id="e-name" aria-live="polite"></span></div>
+      <div class="field"><label for="f-company">Název firmy</label><input id="f-company" name="company" autocomplete="organization"></div>
+      <div class="two">
+        <div class="field"><label for="f-email">E-mail *</label><input id="f-email" name="email" type="email" autocomplete="email" required><span class="err" id="e-email" aria-live="polite"></span></div>
+        <div class="field"><label for="f-phone">Telefon</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"><span class="err" id="e-phone" aria-live="polite"></span></div>
+      </div>
+      <div class="field"><label for="f-app">O jakou aplikaci máte zájem?</label><select id="f-app" name="app"></select></div>
+      <div class="field"><label for="f-msg">Co potřebujete vyřešit? *</label><textarea id="f-msg" name="msg" rows="5" required></textarea><span class="err" id="e-msg" aria-live="polite"></span></div>
+      <button class="btn" type="submit">Odeslat (demo)</button>
+      <p class="form-result" id="formResult" role="status" tabindex="-1"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <img class="foot-logo" src="img/logo-poradnik.svg" alt="Pořadník, jednoduché programy pro řemeslníky a malé firmy" width="360" height="120">
+    <p class="foot-by">Programy vytváří <span class="foot-tmai"><svg class="tmai" viewBox="0 0 1248 313" role="img" aria-label="TMAI"><path fill="currentColor" fill-rule="evenodd" d="M320.21 312.1L320.21 89.16L348.21 89.16C366.13 92.05 382.27 99.26 395.21 114.16L408.21 128.52L408.21 312.1ZM360.0 73.0L232.0 73.0L232.0 312.0L142.0 312.0L142.0 73.0L0.0 73.0L0.0 0.0L363.0 0.0C394.31 -1.06 421.21 8.49 444.0 28.0L543.0 133.0L668.0 0.0L752.0 0.0L752.0 312.0L664.0 312.0L663.0 115.0L541.0 246.0L407.0 98.0C394.06 83.09 377.92 75.88 360.0 73.0Z"/><path fill="#023FFF" fill-rule="evenodd" d="M755.0 312.0L921.0 0.0L1003.0 0.0L1156.0 312.0L1062.0 312.0L960.0 94.0L847.0 312.0ZM1159.0 0.0h89.0v312.0h-89.0Z"/></svg><span class="logo-tag">APPS</span></span></p>
+    <p class="foot-about">Pořadník je služba pro řemeslníky, živnostníky a malé firmy: z tabulky v Excelu, Wordu nebo z papírového sešitu uděláme jednoduchý program pro Windows přesně podle toho, jak dnes pracujete. Základní pomocník stojí 10 000 Kč, Rozšířený pomocník 20 000 Kč, platí se jednou a data zůstávají ve vašem počítači. Programy vytváří TMAI APPS.</p>
+    <p class="fine">Webový prototyp. Ceny a podmínky jsou orientační a mohou se změnit.</p>
+  </div>
+</footer>
+
+<!-- DETAIL PRODUKTU -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1">
+    <button class="modal-x" data-close aria-label="Zavřít detail">&times;</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<noscript><p style="padding:1rem;text-align:center">Pro zobrazení katalogu zapněte v prohlížeči JavaScript.</p></noscript>
+<script src="js/data.js"></script>
+<script src="js/mocks.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

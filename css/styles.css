@@ -1,0 +1,567 @@
+/* =====================================================================
+   POŘADNÍK – jednotný vzhled webu
+   1) Proměnné  2) Základ  3) Lišta  4) Úvod  5) Sekce a nadpisy
+   6) Tlačítka, karty, seznamy  7) Jednotlivé sekce  8) Formulář, patička, detail
+   9) Ukázky programů a Excel (komponenty)  10) Responzivita
+   ===================================================================== */
+
+/* 1) Proměnné */
+:root{
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --hand:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;
+  --serif:var(--font);
+  --ink:#01182d;--navy:#01182d;--text:#33465f;--muted:#5b6b82;
+  --green:#1d7e02;--green-l:#3fb31a;--green-d:#0f4a00;
+  --cta:#f9b21d;--cta-d:#d8920a;--red:#c00000;--accent:#2563eb;--accent-d:#1d4ed8;
+  --line:#e3e8f0;--alt:#f4f7fb;--warm:#fdf3df;--warm2:#fffaf0;
+  --r:18px;--r-sm:12px;
+  --shadow:0 6px 24px rgba(1,24,45,.07);--shadow-lg:0 16px 44px rgba(1,24,45,.14);
+  --wrap:1200px;--hdr:76px;
+}
+
+/* 2) Základ */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr) + 8px);-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden}
+body{margin:0;font-family:var(--font);font-size:17px;line-height:1.6;color:var(--text);background:#fff}
+body.lock{overflow:hidden}
+img,svg{max-width:100%}
+a{color:var(--accent-d)}
+h1,h2,h3,h4{font-family:var(--font);font-weight:800;color:var(--ink);line-height:1.2;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,3.1vw,3rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.75rem,3vw,2.5rem)}
+h3{font-size:1.25rem}
+p{margin:0 0 1em}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.narrow{max-width:820px}.center{text-align:center}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:10px;z-index:200}.skip:focus{left:10px}
+:focus-visible{outline:3px solid var(--cta);outline-offset:2px}
+.hand{font-family:var(--hand);color:#b45309}
+.fine{font-size:.875rem;color:var(--muted);margin-top:14px}
+.caption{font-size:.8rem;color:var(--muted);text-align:center;margin:8px 0 0}
+.lead{font-size:1.15rem;color:var(--text)}
+
+/* 3) Lišta – leží na úvodním obrázku, při posunu zbělá */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:60;background:transparent;transition:background .25s,box-shadow .25s}
+.site-header.scrolled{background:rgba(255,255,255,.97);box-shadow:0 6px 24px rgba(1,24,45,.1);backdrop-filter:blur(6px)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:var(--hdr);transition:height .25s}
+.site-header.scrolled .bar{height:64px}
+.logo{display:flex;align-items:center;text-decoration:none}
+.logo-img{display:block;height:48px;width:auto;transition:height .25s}
+.site-header.scrolled .logo-img{height:40px}
+.menu{display:flex;align-items:center;gap:4px}
+.menu a{position:relative;color:var(--ink);text-decoration:none;font-weight:600;font-size:.98rem;padding:10px 14px;border-radius:var(--r-sm);transition:color .2s,background .2s}
+.menu a:not(.btn):hover{color:var(--green);background:rgba(29,126,2,.07)}
+.menu a:not(.btn)::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:3px;border-radius:3px;background:var(--green);transform:scaleX(0);transition:transform .25s}
+.menu a.active{color:var(--green)}.menu a.active::after{transform:scaleX(1)}
+.menu a.btn{margin-left:12px;color:var(--ink)}
+.burger{display:none;background:none;border:0;padding:10px;cursor:pointer}
+.burger span{display:block;width:26px;height:3px;border-radius:2px;background:var(--ink);margin:5px 0}
+
+/* 4) Úvod přes celou šířku */
+.hero2{position:relative;background:linear-gradient(180deg,var(--warm) 0%,var(--warm2) 75%,#fff 100%);padding-top:var(--hdr);overflow:hidden}
+.h2-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(480px,600px) minmax(0,1fr);align-items:end}
+.h2-img{display:block;height:clamp(360px,30vw,500px);width:auto;max-width:100%;object-fit:cover}
+.h2-img.left{justify-self:start;object-position:left bottom;-webkit-mask-image:linear-gradient(to right,#000 78%,transparent);mask-image:linear-gradient(to right,#000 78%,transparent)}
+.h2-img.right{justify-self:end;object-position:right bottom;-webkit-mask-image:linear-gradient(to left,#000 80%,transparent);mask-image:linear-gradient(to left,#000 80%,transparent)}
+.h2-text{align-self:center;text-align:center;padding:32px 8px 40px}
+.hero2 h1{text-wrap:balance}
+.hero2 h1 span{display:inline-block;white-space:nowrap;background:linear-gradient(transparent 86%,rgba(29,126,2,.85) 86% 95%,transparent 95%);padding-bottom:4px}
+.hero2 .lead{max-width:470px;margin:0 auto 1.5em}
+.cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.h2-arrow{display:block;width:200px;margin:10px auto 0}
+/* pruh výhod – bílá karta, která přesahuje úvod */
+.strip{position:relative;z-index:2;margin-top:-34px}
+.strip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-lg);padding:24px 28px}
+.strip-item{display:flex;gap:14px;align-items:center}
+.strip-item svg{flex:none}
+.strip-item b{display:block;color:var(--ink);font-size:1.02rem}
+.strip-item span{color:var(--muted);font-size:.9rem}
+
+/* 5) Sekce a nadpisy – jeden rytmus pro všechny */
+.section{padding:clamp(60px,7vw,96px) 0;background:#fff}
+.section.alt{background:var(--alt)}
+.section.warm{background:linear-gradient(180deg,var(--warm),var(--warm2))}
+.section h2{max-width:900px}
+.section-lead{font-size:1.15rem;color:var(--muted);max-width:700px;margin:0 0 40px}
+.big-line{font-size:clamp(1.3rem,2.3vw,1.75rem);font-weight:800;line-height:1.3;color:var(--ink);max-width:820px;margin:40px 0 0}
+.big-line b{color:var(--green)}
+.hl{display:inline-block;background:linear-gradient(transparent 84%,rgba(29,126,2,.85) 84% 94%,transparent 94%)}
+
+/* 6) Tlačítka */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:1rem;font-weight:700;text-decoration:none;text-align:center;cursor:pointer;padding:14px 26px;border-radius:var(--r-sm);border:2px solid var(--cta);background:var(--cta);color:var(--ink);box-shadow:0 3px 0 var(--cta-d);transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 0 var(--cta-d);background:#ffbf3a}
+.btn:active{transform:translateY(1px);box-shadow:0 1px 0 var(--cta-d)}
+.btn-ghost{background:#fff;border-color:var(--ink);box-shadow:0 3px 0 rgba(1,24,45,.15)}
+.btn-ghost:hover{background:#fff;box-shadow:0 4px 0 rgba(1,24,45,.2)}
+.btn-small{padding:10px 20px;font-size:.95rem}
+.btn-full{display:flex;width:100%}
+
+/* karty – jeden styl */
+.card,.praxe-card,.cmp,.steps li,details,.service{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.cards{display:grid;gap:28px}
+.tag{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:4px 12px;border-radius:999px;background:#fff4d6;color:#7a5200}
+
+/* fajfky – jeden styl pro všechny seznamy */
+.ok-list,.pr-list{list-style:none;padding:0;margin:0}
+.ok-list li,.pr-list li{position:relative;padding:7px 0 7px 34px;font-weight:600;color:var(--ink)}
+.ok-list li::before,.pr-list li::before,.cmp.our li::before{content:"✓";position:absolute;left:0;top:7px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font-size:.78rem;font-weight:800;color:#fff;background:linear-gradient(180deg,var(--green-l),#166400);box-shadow:0 2px 0 var(--green-d)}
+.ok-list.big li{font-size:1.1rem;padding:9px 0 9px 38px}.ok-list.big li::before{top:10px;width:25px;height:25px}
+/* červené lístečky */
+.note-bad{font-family:var(--hand);color:var(--red);background:#ffe8e8;border:1px solid #f1b0b0;border-radius:4px;padding:10px 14px;transform:rotate(-1.2deg);box-shadow:0 4px 10px rgba(1,24,45,.12)}
+.note-bad small{display:block;font-family:var(--font);font-weight:800;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:#b42318}
+.notice{background:#fff4d6;border:1px solid #f0cf7a;border-radius:var(--r-sm);padding:12px 16px;margin-bottom:22px;font-size:.92rem}
+
+/* 7) Sekce: Excel */
+.xl-count{display:inline-block;font-weight:700;color:#8a2c0d;background:#fff4d6;padding:8px 14px;border-radius:var(--r-sm);margin:6px 0 0}
+
+/* Z Excelu do programu */
+.praxe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.praxe-card{padding:22px;display:grid;grid-template-rows:auto auto minmax(92px,auto) auto auto auto 1fr;min-width:0;overflow:hidden}
+.praxe-card>*{min-width:0}
+.praxe-card h3{font-size:1.35rem;margin-bottom:14px}
+.pr-banner{display:flex;align-items:center;justify-content:center;height:180px;margin:-22px -22px 18px;padding:14px}
+.pr-banner svg{height:100%;width:auto;max-width:100%;filter:drop-shadow(0 2px 0 rgba(255,255,255,.6))}
+.pb-kartoteka{background:radial-gradient(ellipse at 50% 30%,#eef5ff,#d6e6ff)}
+.pb-nabidky{background:radial-gradient(ellipse at 50% 30%,#fffaeb,#fdecc0)}
+.pb-sklad{background:radial-gradient(ellipse at 50% 30%,#f1fdf4,#d3f5dc)}
+.pr-before{display:flex;gap:12px;align-items:flex-start;min-height:92px;background:#f4f5f3;border:1px dashed #c3c8c0;border-radius:var(--r-sm);padding:10px 12px;font-size:.95rem;color:#555}
+.pr-before small,.pr-now{display:block;text-transform:uppercase;letter-spacing:.06em;font-weight:800;font-size:.72rem;color:var(--muted)}
+.pr-x{flex:none;width:26px;height:26px;border-radius:5px;background:#217346;color:#fff;font-weight:800;display:grid;place-items:center;font-size:.85rem}
+.pr-arrow{text-align:center;font-size:1.5rem;color:var(--cta-d);line-height:1.2;margin:4px 0}
+.pr-thumb{pointer-events:none;margin-bottom:14px;min-width:0}
+.pr-now{color:var(--green);margin-bottom:4px}
+.pr-list li{font-size:.95rem;border-bottom:1px dashed var(--line)}
+.pr-list li:last-child{border-bottom:0}
+
+/* Co by váš program dělal */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
+.chips button{font:inherit;font-weight:700;background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer;box-shadow:0 2px 0 rgba(1,24,45,.05);transition:border-color .2s}
+.chips button:hover{border-color:#9fb0c8}
+.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 6px 16px rgba(1,24,45,.25)}
+.obor-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:center}
+.trade-stage{position:relative;padding-bottom:26px}
+.trade-win .win{margin:0;height:330px;display:flex;flex-direction:column;font-size:12px}
+.trade-win .win>div:last-child{flex:1;min-height:0}
+.trade-win.in .win{animation:pop .35s ease}
+.trade-notes{position:absolute;left:-22px;bottom:0;max-width:270px}
+.trade-notes .note-bad{font-size:1rem}
+.flow h3{font-size:1.35rem;margin-bottom:16px}
+.flow ol{list-style:none;counter-reset:f;margin:0 0 8px;padding:0;position:relative}
+.flow ol::before{content:"";position:absolute;left:18px;top:18px;bottom:18px;width:3px;background:linear-gradient(var(--green),#9fd3b2)}
+.flow li{counter-increment:f;position:relative;padding:10px 0 10px 56px;font-weight:600;color:var(--ink);font-size:1.05rem;animation:fin .4s both}
+.flow li:nth-child(2){animation-delay:.08s}.flow li:nth-child(3){animation-delay:.16s}.flow li:nth-child(4){animation-delay:.24s}
+.flow li::before,.steps li::before{content:counter(f);position:absolute;left:0;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,var(--green-l),#166400);color:#fff;font-weight:800;display:grid;place-items:center;box-shadow:0 3px 0 var(--green-d);border:3px solid #fff}
+@keyframes fin{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* kalkulačka */
+.calc{margin-top:64px;display:grid;grid-template-columns:1fr 1fr;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid var(--line)}
+.calc-in{background:#fff;padding:32px}
+.calc-in h3{font-size:1.4rem;margin-bottom:12px}
+.calc-in label{display:flex;justify-content:space-between;gap:12px;font-weight:600;color:var(--ink);margin-top:18px}
+.calc-in output{font-weight:800;color:var(--green);white-space:nowrap}
+.calc-in input[type=range]{width:100%;accent-color:var(--green);margin-top:8px;height:28px;padding:0;border:0}
+.calc-out{background:linear-gradient(150deg,#0d2b55,var(--ink));color:#dbe6f5;padding:32px;display:flex;flex-direction:column}
+.calc-out small{color:#9fb6db;font-size:.92rem}
+.calc-out b{font-size:1.6rem;color:#fff;margin-bottom:12px}
+.calc-out b.big{font-size:2.6rem;color:#7be05a;line-height:1.1}
+.calc-ret{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 4px}
+.calc-ret div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:var(--r-sm);padding:12px}
+.calc-ret b{display:block;font-size:1.5rem;color:var(--cta);margin:0}
+.calc-ret span{font-size:.85rem;color:#dbe6f5;line-height:1.4;display:block}
+.calc-out .fine{color:#9fb6db}
+
+/* Napište to jednou */
+.demo{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:start}
+.demo-pick label{display:block;font-weight:800;color:var(--ink);margin-bottom:8px;font-size:1.1rem}
+.demo-docs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.doc{background:#fffdf6;border:1px solid #e9dcc2;border-radius:4px;box-shadow:0 4px 12px rgba(1,24,45,.08);padding:16px 18px}
+.doc:nth-child(1){transform:rotate(-.6deg)}.doc:nth-child(3){transform:rotate(.6deg)}
+.doc h3{font-size:1.1rem;margin:0 0 8px;border-bottom:2px solid var(--cta);padding-bottom:6px}
+.doc dl{margin:0}.doc dt{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-top:8px}
+.doc dd{margin:0;font-family:var(--hand);color:#23405e;min-height:1.5em}
+.doc dd.fixed{color:var(--muted)}
+.flash{animation:fl .9s ease}
+@keyframes fl{from{background:#bfe8cd}to{background:transparent}}
+
+/* Ceník */
+.product-cards{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.product{display:flex;flex-direction:column;padding:22px;overflow:hidden;min-width:0}
+.product .pr-banner{position:relative;height:190px}
+.product .tag{position:absolute;left:16px;top:16px;background:#fff;border:2px solid var(--ink);color:var(--ink)}
+.product-2{border:3px solid var(--cta)}
+.product-2 .pr-banner{margin:-22px -22px 18px}
+.product-2 .tag{background:var(--cta)}
+.product h3{font-size:1.6rem;margin:0 0 2px}
+.product .benefit{color:var(--green);font-weight:700;margin:0 0 10px}
+.product .ok-list{margin:6px 0 22px}
+.price{margin-top:auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.price strong{font-size:2rem;font-weight:800;color:var(--ink);line-height:1.1}
+.price small{color:var(--muted);font-size:.85rem}
+.price>small{max-width:190px}
+.price-tag{display:inline-flex;flex-direction:column;align-items:center;background:#fff4d6;border:2px dashed #e0a10f;border-radius:var(--r-sm);padding:8px 18px;transform:rotate(-2deg);box-shadow:0 4px 0 rgba(224,161,15,.35)}
+.price-tag small{font-family:var(--hand);color:#b45309;font-size:.9rem}
+.service{margin-top:28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding:22px 26px;border:2px dashed var(--cta)}
+.svc-ico{flex:none;font-size:2rem;width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#fffaeb,#fdecc0)}
+.service>div:nth-child(2){flex:1 1 300px}
+.service h3{margin-bottom:.25em}.service p{margin:0}
+.service-price{text-align:right}.service-price strong{display:block;font-size:1.45rem;font-weight:800;color:var(--ink)}.service-price small{color:var(--muted)}
+.vs-row{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin:40px 0 0}
+.vs-row .note-bad{flex:0 1 340px;margin:0}
+.vs-row .note-bad s{text-decoration-thickness:2px}
+.vs-row .big-line{margin:0;flex:1 1 300px}
+
+/* Co jsme a co nejsme */
+.compare{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:20px}
+.cmp{position:relative;padding:30px 28px 22px;border-width:2px}
+.cmp.gen{border-color:#f1b0b0}.cmp.our{border-color:var(--green)}
+.cmp h3{font-size:1.45rem;margin:0 0 12px}
+.cmp.gen h3{color:var(--red)}.cmp.our h3{color:var(--green)}
+.cmp ul{list-style:none;padding:0;margin:0}
+.cmp li{position:relative;padding:10px 0 10px 36px;border-bottom:1px dashed var(--line);font-weight:600;color:var(--ink)}
+.cmp li:last-child{border-bottom:0}
+.cmp.gen li{color:#7a8597;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.cmp li::before{top:10px!important}
+.cmp.gen li::before{content:"✕";position:absolute;left:0;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:800;color:#fff;background:linear-gradient(180deg,#ef4444,#b91c1c);box-shadow:0 2px 0 #7f1d1d}
+.cmp-stamp{position:absolute;right:18px;top:-20px;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;font-weight:900;color:#fff;border:4px solid #fff;box-shadow:0 4px 12px rgba(1,24,45,.2)}
+.cmp.gen .cmp-stamp{background:var(--red)}.cmp.our .cmp-stamp{background:var(--green)}
+.cmp-vs{align-self:center;width:56px;height:56px;border-radius:50%;background:var(--cta);color:var(--ink);font-weight:900;display:grid;place-items:center;box-shadow:0 3px 0 var(--cta-d)}
+
+/* Vaše data */
+.data-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.diagram{margin:0;background:radial-gradient(ellipse at 50% 40%,#f1fdf4,#e2f3dc);border-radius:var(--r);padding:22px}
+.diagram svg{display:block;width:100%;height:auto}
+
+/* Na míru */
+.miru-box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.miru-box img{width:100%;max-width:none;height:320px;object-fit:cover;object-position:60% 30%;border-radius:var(--r);box-shadow:var(--shadow-lg);border:4px solid #fff}
+.miru-note{transform:rotate(-2deg);margin:16px 0 0}
+
+/* Jak to probíhá */
+.steps{list-style:none;counter-reset:f;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.steps li{counter-increment:f;position:relative;padding:34px 22px 22px}
+.steps li::before{top:0;left:22px;transform:translateY(-50%);width:46px;height:46px;font-size:1.2rem}
+.steps h3{font-size:1.15rem;margin:8px 0 .35em}.steps p{margin:0;color:var(--muted);font-size:.95rem}
+
+/* Otázky */
+details{margin-bottom:12px;box-shadow:none}
+details[open]{box-shadow:var(--shadow)}
+summary{cursor:pointer;padding:18px 22px;font-weight:700;color:var(--ink);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#e9f5e4;color:var(--green);font-size:1.2rem;font-weight:800}
+details[open] summary::after{content:"–"}
+details p{padding:0 22px;margin:0 0 18px;color:var(--text)}
+
+/* 8) Formulář */
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:56px;align-items:start}
+.contact-lines{color:var(--text);line-height:1.9}
+form#contactForm{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:28px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;color:var(--ink);margin-bottom:6px;font-size:.95rem}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid #c9d2df;border-radius:var(--r-sm);font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(29,126,2,.15)}
+input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#d03a41}
+.err{display:block;color:#b3262d;font-size:.86rem;min-height:1.1em;margin-top:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-result{margin-top:16px;border-radius:var(--r-sm)}
+.form-result.ok,.form-result.bad{padding:14px 16px}
+.form-result.ok{background:#e6f5e1;color:#1d5a0a}.form-result.bad{background:#ffe6e6;color:#8c1f24}
+
+/* patička */
+.site-footer{background:var(--alt);color:var(--muted);border-top:1px solid var(--line);padding:44px 0;text-align:center}
+.foot{display:flex;flex-direction:column;align-items:center;gap:6px}
+.foot-logo{width:320px;max-width:90%;height:auto}
+.foot-by{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:.9rem}
+.foot-tmai{display:inline-flex;align-items:center;gap:8px}
+.tmai{height:14px;width:auto;color:var(--ink);display:block}
+.logo-tag{font-family:Consolas,"Courier New",monospace;font-size:.65rem;letter-spacing:.2em;color:#023FFF;border-left:1px solid #b9c3d0;padding-left:8px}
+.site-footer p{margin:.3em 0}
+
+/* detail programu */
+.modal[hidden]{display:none}
+.modal{position:fixed;inset:0;z-index:100;display:flex;justify-content:center;align-items:flex-start;padding:4vh 14px}
+.modal-backdrop{position:absolute;inset:0;background:rgba(1,24,45,.65)}
+.modal-box{position:relative;background:#fff;border-radius:var(--r);max-width:960px;width:100%;max-height:92vh;overflow:auto;padding:36px;outline:0;box-shadow:var(--shadow-lg)}
+.modal-x{position:absolute;right:14px;top:10px;font-size:2rem;line-height:1;background:none;border:0;cursor:pointer;color:var(--muted);padding:4px 10px}
+.detail h2{margin-top:.5em}
+.alt-h{margin-top:1.6em}.alt-p{color:var(--muted)}
+.ex-list{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}
+.ex-list .caption{display:none}
+.d-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:28px}
+.d-grid h3{margin-top:1.2em}.d-grid h3:first-child{margin-top:0}
+.d-grid ul{padding-left:1.2em}
+.d-buy{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:22px}
+.d-buy .price{margin:0}
+
+/* 9) Ukázky programů (okna) */
+.win{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 12px 32px rgba(1,24,45,.18);border:1px solid #c9d1de;font-size:11px;color:#222;line-height:1.35;text-align:left}
+.product .win{box-shadow:0 4px 14px rgba(15,27,45,.18)}
+.win-title{background:#eef1f6;display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid #d5dbe5;font-size:11px}
+.win-dot{width:10px;height:10px;border-radius:3px;background:var(--t,var(--accent))}
+.win-ctl{margin-left:auto;display:flex;gap:10px}.win-ctl i{width:9px;height:9px;border:1px solid #888;display:block}
+.badge{padding:1px 7px;border-radius:99px;font-size:10px;font-weight:600;white-space:nowrap}
+.badge.ok{background:#d9f5e8;color:#0a6b46}.badge.warn{background:#fff0c9;color:#7a5600}.badge.bad{background:#ffdede;color:#a1242a}
+.win small{color:#667}
+/* zákazníci: seznam + karta */
+.mc{display:flex;min-height:190px}
+.mc-list{width:38%;border-right:1px solid #e1e6ee;background:#f7f9fc;padding:8px}
+.mc-search{border:1px solid #cfd6e2;border-radius:14px;padding:3px 10px;color:#889;background:#fff;margin-bottom:6px}
+.mc-row{display:flex;gap:8px;align-items:center;padding:5px;border-radius:8px}
+.mc-row.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.mc-row i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--t);color:#fff;font-style:normal;display:grid;place-items:center;font-size:9px;font-weight:700}
+.mc-row span{min-width:0}.mc-row b,.mc-row small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-card{flex:1;padding:12px 14px;min-width:0}
+.mc-card h4{margin:0 0 6px;font-size:1.5em;color:var(--t)}
+.mc-tags{margin:6px 0}.mc-tags em{font-style:normal;background:var(--t);color:#fff;border-radius:99px;padding:1px 8px;margin-right:4px;font-size:.9em}
+.mc-note{background:#fff8dd;border-left:3px solid #f0c040;padding:5px 8px;margin:8px 0}
+.mc-h{font-weight:700;margin:8px 0 3px;color:#445}.mc-hist{padding:2px 0;border-bottom:1px dotted #d5dbe5}.mc-hist b{color:var(--t)}
+/* zakázky: tabule */
+.mk{display:flex;gap:8px;padding:10px;background:#eef2f1;min-height:190px}
+.mk-col{flex:1;background:#e1e8e6;border-radius:8px;padding:6px;min-width:0}
+.mk-h{font-weight:700;color:var(--t);margin-bottom:6px;display:flex;justify-content:space-between}
+.mk-card{background:#fff;border-radius:6px;border-top:3px solid var(--t);padding:6px 7px;margin-bottom:6px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.mk-card b,.mk-card span,.mk-card small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* nabídky: list papíru */
+.mq{background:#dfe3ea;padding:8px 10px 10px;min-height:190px}
+.mq-tool{display:flex;gap:6px;margin-bottom:8px}.mq-tool span{background:#fff;border:1px solid #c3ccda;border-radius:4px;padding:2px 9px}
+.mq-tool span:first-child{background:var(--t);color:#fff;border-color:var(--t)}
+.mq-sheet{background:#fff;padding:10px 12px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.mq-head{border-bottom:2px solid var(--t);padding-bottom:5px;margin-bottom:5px}.mq-head b{display:block;font-size:1.4em;color:var(--t)}
+.mq-line{display:grid;grid-template-columns:1fr 20% 20%;gap:6px;padding:3px 0;border-bottom:1px solid #eef1f6}
+.mq-line span:nth-child(n+2){text-align:right}.mq-th{font-weight:700;color:#556}
+.mq-total{text-align:right;padding-top:7px;font-size:1.1em}.mq-total b{font-size:1.3em;color:var(--t)}
+/* servis: termíny */
+.ms{display:flex;min-height:190px}
+.ms-side{width:26%;background:var(--t);color:#fff;padding:10px;display:flex;flex-direction:column;gap:10px}
+.ms-side b{font-size:2em;line-height:1;display:block}.ms-side small{color:#fff;opacity:.85}
+.ms-list{flex:1;padding:8px;min-width:0}
+.ms-row{display:flex;align-items:center;gap:10px;padding:6px 4px;border-bottom:1px solid #eef1f6}
+.ms-date{flex:none;width:34px;text-align:center;border:1.5px solid var(--t);border-radius:6px;padding:2px 0}
+.ms-date b{display:block;font-size:1.3em;color:var(--t);line-height:1.1}.ms-date small{display:block}
+.ms-txt{flex:1;min-width:0}.ms-txt b,.ms-txt small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* materiál: zásoby s pruhy */
+.mt{padding:10px;min-height:190px;background:#f6fafb}
+.mt-chips{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}.mt-chips span{border:1px solid var(--t);color:var(--t);border-radius:99px;padding:1px 10px}
+.mt-chips .on{background:var(--t);color:#fff}
+.mt-row{display:grid;grid-template-columns:32% 1fr 22%;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid #e3ecef}
+.mt-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt-bar{height:9px;background:#dde8ec;border-radius:5px;overflow:hidden}.mt-bar i{display:block;height:100%;background:var(--t);border-radius:5px}.mt-bar i.low{background:#d03a41}
+.mt-q{text-align:right;font-weight:600}.mt-q.low{color:#d03a41}
+.win-big{font-size:13px;margin:18px 0 0}.win-big .mc,.win-big .mk,.win-big .mq,.win-big .ms,.win-big .mt{min-height:230px}
+.pill{display:inline-block;border-radius:99px;padding:0 7px;font-size:9.5px;font-weight:700;line-height:1.6}
+.pill.amber{background:#fff1c7;color:#8a5a00}.pill.red{background:#ffe0e0;color:#b42318}.pill.green{background:#dcf7e3;color:#11683a}.pill.blue{background:#dfeaff;color:#1d4ed8}
+/* kartotéka */
+.k2{display:flex;height:100%;background:#f6f8fc}
+.k2-rail{width:34px;background:linear-gradient(180deg,#0d2b55,#173f78);display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:10px}
+.k2-rail span{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;color:#9fb6db}
+.k2-rail span.on{background:#2563eb;color:#fff;box-shadow:0 3px 8px rgba(37,99,235,.5)}
+.k2-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.k2-top{display:flex;gap:5px;align-items:center;padding:7px 8px;background:#fff;border-bottom:1px solid #e6ebf3;flex-wrap:nowrap;overflow:hidden}
+.k2-search{flex:1;background:#f1f4f9;border-radius:99px;padding:3px 9px;color:#8090a8;white-space:nowrap;overflow:hidden}
+.k2-chip{border-radius:99px;padding:2px 7px;background:#eef2f8;white-space:nowrap}.k2-chip b{margin-left:2px}
+.k2-chip.amber{background:#fff1c7}.k2-chip.green{background:#dcf7e3}
+.k2-split{flex:1;display:flex;min-height:0}
+.k2-list{width:44%;padding:6px;display:flex;flex-direction:column;gap:4px}
+.k2-row{display:flex;gap:6px;align-items:center;padding:5px;border-radius:9px;background:#fff;box-shadow:0 1px 2px rgba(13,43,85,.08)}
+.k2-row.on{box-shadow:0 0 0 2px #2563eb,0 4px 10px rgba(37,99,235,.2)}
+.k2-row i{flex:none;width:24px;height:24px;border-radius:50%;background:linear-gradient(145deg,#fff 0%,var(--c) 45%);color:#fff;font-style:normal;font-weight:800;font-size:8.5px;display:grid;place-items:center;box-shadow:inset 0 -2px 3px rgba(0,0,0,.2)}
+.k2-row span{min-width:0}.k2-row b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k2-card{flex:1;min-width:0;margin:6px 6px 6px 0;background:#fff;border-radius:10px;padding:9px;box-shadow:0 2px 8px rgba(13,43,85,.1)}
+.k2-head{display:flex;justify-content:space-between;gap:6px;align-items:center}.k2-head b{font-size:1.15em;color:#0d2b55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k2-star{background:linear-gradient(90deg,#f9b21d,#ffd36b);color:#5a3a00;border-radius:99px;padding:1px 6px;font-size:9px;font-weight:700;white-space:nowrap}
+.k2-meta{display:flex;flex-direction:column;gap:2px;color:#4f6079;margin:5px 0 8px}.k2-meta span{display:flex;gap:4px;align-items:center;white-space:nowrap;overflow:hidden}
+.k2-tl{border-left:2px solid #e3e8f0;margin-left:4px;padding-left:10px;display:flex;flex-direction:column;gap:7px}
+.k2-ev{position:relative}.k2-ev::before{content:"";position:absolute;left:-15px;top:2px;width:8px;height:8px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #cbd5e1}
+.k2-ev.amber::before{background:#f59e0b}.k2-ev.blue::before{background:#2563eb}.k2-ev.green::before{background:#16a34a}
+.k2-ev b{display:block;font-size:9.5px;color:#4f6079}.k2-ev span{display:block}
+/* nabídka - skládání z ceníku */
+.bd{height:100%;display:flex;flex-direction:column;background:linear-gradient(180deg,#f0fbf7,#f7f9fc)}
+.bd-top{display:flex;justify-content:space-between;align-items:center;padding:7px 9px;background:#fff;border-bottom:1px solid #e3ece8}
+.bd-pdf{background:linear-gradient(180deg,#22b07d,#0f8a5f);color:#fff;font-weight:700;border-radius:7px;padding:3px 9px;box-shadow:0 3px 8px rgba(15,138,95,.35)}
+.bd-split{flex:1;display:flex;gap:7px;padding:7px;min-height:0}
+.bd-h{font-weight:800;color:#0d2b55;margin-bottom:4px;font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+.bd-cat{width:42%;display:flex;flex-direction:column;gap:4px}
+.bd-item{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:8px;padding:4px 6px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.bd-item span{min-width:0;white-space:nowrap;overflow:hidden}.bd-item small{display:block;color:#0f8a5f;font-weight:700}
+.bd-item i{flex:none;width:18px;height:18px;border-radius:50%;background:#e7f7f0;color:#0f8a5f;font-style:normal;font-weight:800;display:grid;place-items:center}
+.bd-item.hot{box-shadow:0 0 0 2px #22b07d,0 6px 14px rgba(34,176,125,.3);transform:translateX(4px) rotate(-1.5deg)}
+.bd-item.hot i{background:#22b07d;color:#fff}
+.bd-quote{flex:1;min-width:0;position:relative;background:#fff;border-radius:10px;padding:7px 8px;box-shadow:0 3px 10px rgba(13,43,85,.12)}
+.bd-line{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;padding:4px 0;border-bottom:1px dashed #e3e8f0}
+.bd-line span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd-qty{display:inline-flex;align-items:center;gap:3px;background:#f1f4f9;border-radius:99px;padding:0 3px}.bd-qty i{font-style:normal;color:#0f8a5f;font-weight:800;padding:0 2px}
+.bd-line b{text-align:right;min-width:40px}
+.bd-sum{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.bd-disc{background:#fff1c7;color:#8a5a00;border-radius:99px;padding:1px 7px;font-weight:700}
+.bd-total{background:linear-gradient(90deg,#0d2b55,#1d4ed8);color:#fff;font-weight:800;border-radius:8px;padding:4px 9px;font-size:1.15em}
+.bd-paper{position:absolute;right:-6px;bottom:-8px;width:34px;height:42px;background:#fff;border:1.5px solid #cbd5e1;border-radius:3px;transform:rotate(10deg);box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.bd-paper::before{content:"PDF";position:absolute;left:3px;bottom:4px;background:#e5484d;color:#fff;font-size:7px;font-weight:800;padding:0 3px;border-radius:2px}
+.bd-paper i{position:absolute;left:5px;right:5px;top:7px;height:2px;background:#cbd5e1;box-shadow:0 5px 0 #cbd5e1,0 10px 0 #cbd5e1}
+/* faktury - přehled */
+.ds{height:100%;display:flex;flex-direction:column;gap:6px;padding:7px;background:#f6f8fc}
+.ds-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.ds-k{border-radius:9px;padding:5px 7px;color:#fff;box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.ds-k small{display:block;color:rgba(255,255,255,.85)!important;font-size:9px}.ds-k b{font-size:1.15em}
+.ds-k.green{background:linear-gradient(135deg,#22a35a,#11683a)}.ds-k.amber{background:linear-gradient(135deg,#f6b73c,#d48806)}.ds-k.red{background:linear-gradient(135deg,#ef5b5b,#b42318)}
+.ds-mid{display:flex;gap:6px;flex:1;min-height:0}
+.ds-chart{flex:1;background:#fff;border-radius:9px;padding:5px 7px;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.ds-bars{flex:1;display:flex;align-items:flex-end;gap:6px;padding-top:4px}
+.ds-bars span{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.ds-bars i{display:block;width:100%;background:linear-gradient(180deg,#9cc3ff,#5b8fe6);border-radius:4px 4px 1px 1px}
+.ds-bars .now i{background:linear-gradient(180deg,#3fd17e,#11683a)}
+.ds-bars em{font-style:normal;font-size:8.5px;color:#7a879b}
+.ds-qr{background:#fff;border-radius:9px;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.ds-qr small{font-weight:700;color:#11683a!important}
+.ds-list{background:#fff;border-radius:9px;padding:2px 7px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.ds-row{display:grid;grid-template-columns:auto 1fr auto auto;gap:7px;align-items:center;padding:3px 0;border-bottom:1px solid #eef1f6}
+.ds-row:last-child{border:0}.ds-row span:nth-child(3){text-align:right;font-weight:600}
+
+/* Excel – záměrně odrazující */
+.xl{background:#fff;border:1px solid #b9c4bd;border-radius:8px;box-shadow:0 6px 18px rgba(43,33,24,.18);overflow:hidden;margin:6px 0 14px;font-family:Calibri,"Segoe UI",Arial,sans-serif}
+.xl-top{background:#217346;color:#fff;display:flex;align-items:center;gap:10px;padding:7px 12px;font-size:.9rem}
+.xl-logo{background:#fff;color:#217346;font-weight:800;width:20px;height:20px;border-radius:3px;display:grid;place-items:center;font-size:.8rem}
+.xl-formula{background:#f3f3f3;border-bottom:1px solid #d4d4d4;padding:4px 12px;font-size:.82rem;color:#555;display:flex;gap:12px}
+.xl-formula span{font-style:italic;color:#217346;font-weight:700}.xl-formula i{font-style:normal}
+.xl-scroll{overflow-x:auto}
+.xl table{border-collapse:collapse;width:100%;min-width:640px;font-size:.88rem}
+.xl th{background:#efefef;color:#555;font-weight:400;border:1px solid #d4d4d4;padding:2px 6px}
+.xl td{border:1px solid #e1e1e1;padding:3px 8px;height:24px;white-space:nowrap}
+.xl .rn{background:#efefef;color:#555;text-align:center;width:34px;border-color:#d4d4d4}
+.xl-head td{font-weight:700;background:#e8f1ec}.xl-head .rn{background:#efefef}
+.xl td.dup{background:#fff2a8;box-shadow:inset 0 0 0 1px #e6c200}
+.xl-tabs{background:#f3f3f3;border-top:1px solid #d4d4d4;display:flex;gap:2px;padding:0 8px;overflow-x:auto}
+.xl-tabs button{font:inherit;font-size:.88rem;border:0;background:none;padding:7px 16px;cursor:pointer;color:#333;border-bottom:3px solid transparent}
+.xl-tabs button:hover{background:#e6e6e6}
+.xl-tabs button.on{background:#fff;color:#217346;font-weight:700;border-bottom-color:#217346}
+.xl-count{font-weight:700;color:#8a2c0d;background:#fff3cf;display:inline-block;padding:8px 14px;border-radius:8px;margin:4px 0 18px}
+
+/* Excel: barvy a červené poznámky */
+.xl-head td{background:var(--h,#2f6fb5);color:#fff;font-weight:700;border-color:rgba(255,255,255,.35)}
+.xl-head .rn{background:#efefef;color:#555}
+.xl td.okc{background:#c6efce;color:#0b5d1e}
+.xl td.wait{background:#ffd9a8;color:#7a3d00}
+.xl td.old{text-decoration:line-through;color:#888}
+.xl td.note{color:#c00000;font-weight:700;font-style:italic;background:#ffe3e3;font-family:var(--hand);position:relative}
+.xl td.note::after{content:"";position:absolute;right:0;top:0;border:5px solid transparent;border-top-color:#c00000;border-right-color:#c00000}
+.xl tbody tr:not(.xl-head):nth-child(even) td:not(.dup):not(.note):not(.okc):not(.wait):not(.rn){background:#f8faf8}
+.xl-tabs button{border-top:3px solid var(--h,#888);margin-top:0}
+.xl-tabs button.on{background:var(--h);color:#fff;border-bottom-color:var(--h)}
+.xl-formula{flex-wrap:wrap}
+.lg{display:inline-block;width:12px;height:12px;border:1px solid #999;vertical-align:-2px}
+.lg.y{background:#fff2a8}.lg.r{background:#ffe3e3;border-color:#c00000}.lg.g{background:#c6efce}.lg.o{background:#ffd9a8}
+.xl{border-radius:0;box-shadow:0 2px 6px rgba(0,0,0,.18);border:1px solid #a6a6a6;font-family:Calibri,Arial,sans-serif;background:#fff}
+.xl-top{background:#217346;font-size:.85rem;padding:5px 10px}
+.xl-warn{background:#fff4ce;border-bottom:1px solid #e1c25b;color:#5c4400;padding:6px 12px;font-size:.85rem;display:flex;gap:8px;align-items:center}
+.xl-warn b{background:#c19100;color:#fff;border-radius:50%;width:18px;height:18px;display:grid;place-items:center;font-size:.75rem}
+.xl table{table-layout:fixed;font-size:.82rem;min-width:720px}
+.xl td{overflow:hidden;white-space:nowrap;text-overflow:clip;padding:2px 5px;height:21px;border-color:#d4d4d4}
+.xl th{font-size:.78rem}
+.xl .rn{width:30px}
+.xl-head td{color:#000;font-weight:700;border-color:#999}
+.xl tbody tr:not(.xl-head):nth-child(even) td:not(.dup):not(.note):not(.okc):not(.wait):not(.rn){background:#fff}
+.xl td.err{color:#c00000;font-weight:700;background:#fff;font-family:Consolas,monospace}
+.xl td.note{font-size:.9rem}
+.xl td.dup{background:#fff2a8}
+.xl-tabs{background:#e6e6e6;padding:0 4px}
+.xl-tabs button{border-top:0!important;border-bottom:2px solid transparent;font-size:.8rem;padding:5px 12px;color:#333}
+.xl-tabs button.on{background:#fff;color:#217346;border-bottom-color:#217346}
+.xl-status{background:#217346;color:#e8f3ec;font-size:.75rem;padding:3px 12px;font-family:"Segoe UI",sans-serif}
+.xl thead th:first-child{width:32px}
+
+/* ukázky v kartách a v oboru: stejná výška okna */
+.pr-thumb .win{height:300px;display:flex;flex-direction:column;font-size:11px;box-shadow:0 8px 22px rgba(1,24,45,.16)}
+.pr-thumb .win>div:last-child{flex:1;min-height:0}
+.k2-chip.green{display:none}
+.ds-side b{font-size:2.4em;color:#0d2b55;line-height:1}.ds-side small{text-align:center;color:#4f6079!important;font-weight:600}
+
+/* úvod: měkké okraje obrázků nahoře i dole, ať splývají s lištou a pozadím */
+.h2-img.left{-webkit-mask-image:linear-gradient(to right,#000 78%,transparent),linear-gradient(to bottom,transparent 0,#000 14%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,#000 78%,transparent),linear-gradient(to bottom,transparent 0,#000 14%,#000 90%,transparent);mask-composite:intersect}
+.h2-img.right{-webkit-mask-image:linear-gradient(to left,#000 80%,transparent),linear-gradient(to bottom,transparent 0,#000 14%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to left,#000 80%,transparent),linear-gradient(to bottom,transparent 0,#000 14%,#000 90%,transparent);mask-composite:intersect}
+.hero2{padding-top:calc(var(--hdr) - 30px)}
+.h2-text{padding-top:calc(30px + 24px)}
+/* otázky ve dvou sloupcích */
+.faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:56px;align-items:start}
+.faq-side{position:sticky;top:calc(var(--hdr) + 24px)}
+.faq-side .section-lead{margin-bottom:24px}
+
+/* logo Pořadníku v oknech ukázek */
+.win-ico{flex:none;width:auto;height:15px;display:block}
+.win-brand{flex:none;margin-left:auto;height:11px;width:auto;opacity:.55;filter:saturate(.8)}
+.win-brand+.win-ctl{margin-left:10px}
+@media(max-width:520px){.win-brand{display:none}}
+
+.foot-about{max-width:760px;margin:14px auto 0;font-size:.9rem;line-height:1.6;color:var(--muted)}
+
+/* ikonky oborů: jednobarevné, plné, jako malá loga */
+.ico{display:block;flex:none;color:var(--ink)}
+.chips button{display:inline-flex;align-items:center;gap:10px;padding:9px 20px 9px 10px}
+.chips button .ico{box-sizing:content-box;padding:6px;border-radius:50%;background:#eef2f7;transition:background .2s,color .2s}
+.chips button:hover .ico{background:#e3eaf3}
+.chips button[aria-pressed="true"] .ico{color:#fff;background:rgba(255,255,255,.14)}
+.svc-ico .ico{color:var(--ink)}
+
+/* 10) Responzivita
+   1080 = menší notebook, 960 = tablet, 760 = velký telefon, 520 = telefon */
+@media(max-width:1080px){
+  .praxe{grid-template-columns:minmax(0,1fr);max-width:620px;margin:0 auto}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}
+}
+@media(max-width:1000px){
+  :root{--hdr:68px}
+  .site-header{background:rgba(255,255,255,.97);box-shadow:0 1px 0 var(--line)}
+  .logo-img,.site-header.scrolled .logo-img{height:40px}
+  .site-header.scrolled .bar{height:var(--hdr)}
+  .burger{display:block}
+  .menu{display:none;position:absolute;top:var(--hdr);left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 22px;box-shadow:0 14px 24px rgba(1,24,45,.12)}
+  .menu.open{display:flex}
+  .menu a{border-radius:0;padding:14px 4px;border-bottom:1px solid var(--line)}
+  .menu a:not(.btn)::after{display:none}
+  .menu a.btn{margin:16px 0 0;border-bottom:0}
+}
+@media(max-width:960px){
+  .hero2{padding-top:var(--hdr)}
+  .h2-grid{grid-template-columns:1fr 1fr;grid-template-areas:"t t" "l r";min-height:0}
+  .h2-text{grid-area:t;padding:36px 20px 18px}
+  .h2-img{height:auto;width:100%}
+  .h2-img.left{grid-area:l}.h2-img.right{grid-area:r}
+  .h2-arrow{display:none}
+  .strip{margin-top:-20px}
+  .strip-grid{grid-template-columns:1fr 1fr}
+  .obor-grid{grid-template-columns:minmax(0,1fr);gap:36px}
+  .trade-notes{left:8px}
+}
+@media(max-width:860px){
+  .faq-grid{grid-template-columns:minmax(0,1fr);gap:28px}.faq-side{position:static}
+  .product-cards,.compare,.calc,.data-grid,.contact-grid,.d-grid,.demo{grid-template-columns:minmax(0,1fr)}
+  .product-cards{max-width:620px;margin:0 auto}
+  .cmp-vs{justify-self:center}
+  .data-grid,.contact-grid{gap:36px}
+  .service-price{text-align:left}
+  .ex-list{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .miru-box{grid-template-columns:minmax(0,1fr);gap:28px}
+  .miru-box img{height:230px}
+  .demo-docs{grid-template-columns:minmax(0,1fr)}
+  .doc:nth-child(n){transform:none}
+  .calc-in,.calc-out{padding:24px}
+  .modal-box{padding:28px 18px 22px}
+  .vs-row{gap:20px}
+}
+@media(max-width:520px){
+  .hero2 h1 span{white-space:normal;display:inline}
+  .cta .btn{width:100%}
+  .strip-grid{grid-template-columns:1fr;padding:20px}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .two{grid-template-columns:1fr}
+  .calc-ret{grid-template-columns:1fr}
+  .price-tag strong{font-size:1.7rem}
+  .trade-win .win,.pr-thumb .win{font-size:10px}
+  .trade-notes{position:static;max-width:none;margin-top:14px}
+  .trade-stage{padding-bottom:0}
+  form#contactForm{padding:20px}
+  .win-big{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flow li,.trade-win.in .win,.flash{animation:none}}
