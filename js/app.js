@@ -152,7 +152,7 @@
     word: ["Word", FI('<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>')],
     telefon: ["Telefon", FI('<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>')]
   };
-  $("#praxe").innerHTML = window.PRAXE.map(function (p) {
+  if ($("#praxe")) $("#praxe").innerHTML = window.PRAXE.map(function (p) {
     return '<article class="praxe-card"><div class="pr-banner pb-' + p.icon + '">' + PRAXE_ICONS[p.icon] + '</div><h3>' + esc(p.title) + '</h3><div class="pr-before"><span class="pr-from">' + p.from.map(function (f) { return '<span title="' + FROM[f][0] + '">' + FROM[f][1] + "</span>"; }).join("") + '</span><div><small>Dříve</small>' + esc(p.before) + '</div></div><div class="pr-arrow" aria-hidden="true">↓</div>' +
       '<div class="pr-thumb">' + mockWindow(window.MOCKS[p.mock].main, false) + '</div><small class="pr-now">Dnes</small><ul class="pr-list">' + p.after.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></article>";
   }).join("");
