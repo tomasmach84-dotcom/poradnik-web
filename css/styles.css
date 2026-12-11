@@ -771,3 +771,20 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#d03a41}
   .h2-img.left{grid-area:l;object-position:right bottom}.h2-img.right{grid-area:r;object-position:left bottom}
   .h2-arrow{display:none}
 }
+
+/* === Kratší stránka === */
+.section{padding:clamp(48px,5.5vw,76px) 0}
+#faqList:not(.all) details:nth-child(n+7){display:none}
+.faq-more{margin-top:18px}
+@media(min-width:900px){
+  .product-cards.one{max-width:980px;margin-left:auto;margin-right:auto}
+  .product-cards.one .product-2{display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:32px;align-items:start}
+  .product-cards.one .product-2>*{grid-column:2}
+  .product-cards.one .product-2>.pr-banner{grid-column:1;grid-row:1/span 20;margin:-22px 0 -22px -22px;height:calc(100% + 44px);display:flex;align-items:center;justify-content:center;flex-direction:column}
+  .product-cards.one .service{max-width:980px}
+}
+.product-cards.one+.service,.service{margin-left:auto;margin-right:auto}
+@media(min-width:900px){.service{max-width:980px}}
+/* telefony v ukázce menší, ať ukázka nezabírá tolik místa */
+.ph-wrap .phone{zoom:.82}
+@media (max-width:620px){.ph-wrap{flex-wrap:nowrap!important;gap:10px!important;justify-content:center}.ph-wrap .phone{zoom:.6}}

@@ -163,6 +163,11 @@
 
   $("#steps").innerHTML = window.STEPS.map(function (s) { return "<li><h3>" + esc(s.t) + "</h3><p>" + esc(s.d) + "</p></li>"; }).join("");
 
+  (function () {
+    var m = $("#faqMore"), l = $("#faqList");
+    if (!m || !l) return;
+    m.addEventListener("click", function () { l.classList.add("all"); m.hidden = true; m.setAttribute("aria-expanded", "true"); });
+  })();
   $("#faqList").innerHTML = window.FAQ.map(function (f) { return "<details><summary>" + esc(f[0]) + "</summary><p>" + esc(f[1]) + "</p></details>"; }).join("");
 
   /* výběr aplikace ve formuláři */
@@ -171,6 +176,7 @@
   /* ---------- obor: ukázka + co program udělá ---------- */
   (function () {
     var T = window.TRADES, chips = $("#chips"), win = $("#tradeMock"), notes = $("#tradeNotes"), flow = $("#tradeFlow");
+    if (!chips || !win) return;
     function show(i) {
       var t = T[i];
       win.classList.remove("in"); void win.offsetWidth;
