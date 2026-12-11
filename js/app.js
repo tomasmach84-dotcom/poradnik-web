@@ -239,7 +239,7 @@
 
   /* ---------- jak vedete zakázky: přepínání ukázek ---------- */
   (function () {
-    var ways = $$(".way"), sec = $("#excel"), cur = 0, timer = null, paused = false, visible = false, STEP = 6000;
+    var ways = $$(".way"), sec = $("#excel"), cur = 0, timer = null, paused = false, visible = false, STEP = 3000;
     if (!ways.length) return;
     function show(i) {
       cur = i;
