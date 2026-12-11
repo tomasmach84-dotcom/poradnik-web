@@ -158,7 +158,7 @@
   }).join("");
 
   var C = window.COMPARE;
-  $("#compare").innerHTML = '<table class="cmp-table"><thead><tr><th scope="col">' + esc(C.head[0]) + '</th><th scope="col">' + esc(C.head[1]) + "</th></tr></thead><tbody>" +
+  $("#compare").innerHTML = '<table class="cmp-table"><thead><tr><th scope="col">' + esc(C.head[0]) + '</th><th scope="col"><img class="cmp-logo" src="img/logo-poradnik-hlava.svg" alt="' + esc(C.head[1]) + '" width="150" height="40"></th></tr></thead><tbody>' +
     C.rows.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + "</td></tr>"; }).join("") + "</tbody></table>";
 
   $("#steps").innerHTML = window.STEPS.map(function (s) { return "<li><h3>" + esc(s.t) + "</h3><p>" + esc(s.d) + "</p></li>"; }).join("");

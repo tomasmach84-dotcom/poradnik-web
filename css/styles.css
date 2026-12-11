@@ -642,3 +642,4 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#d03a41}
 
 @media (max-width:520px){.cmp-table{font-size:.95rem}.cmp-table th,.cmp-table td{padding:12px 14px}.cmp-table td+td{padding-left:46px}.cmp-table td+td::before{left:14px}}
 .pr-before{flex-direction:column;gap:8px}
+.cmp-table th img.cmp-logo{display:block;height:34px;width:auto}
