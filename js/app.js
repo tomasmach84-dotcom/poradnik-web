@@ -124,7 +124,7 @@
       return '<article class="card product product-2"><div class="pr-banner pb-' + PROD_ICON[i] + '">' + PRAXE_ICONS[PROD_ICON[i]] + '<span class="tag">Každý program je originál</span></div>' +
         '<h3>' + esc(p.name) + "</h3><p class=\"benefit\">" + esc(p.benefit) + "</p><p>" + esc(p.short) + "</p>" +
         '<ul class="ok-list">' + p.features.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" +
-        '<div class="price"><span class="price-tag"><small>od</small><strong>' + money(p.priceFrom) + '</strong><small>jednou a dost</small></span><small>' + esc(p.priceNote) + '<br><b>' + esc(p.vatNote) + '</b></small></div>' +
+        '<div class="price"><span class="price-tag"><small>od</small><strong>' + money(p.priceFrom) + '</strong><small>jednorázově</small></span><small>' + esc(p.priceNote) + '<br><b>' + esc(p.vatNote) + '</b></small></div>' +
         '<a class="btn btn-full" href="#/aplikace/' + p.id + '" data-open="' + p.id + '">Podrobnosti</a></article>';
     }).join("");
   }
