@@ -87,15 +87,18 @@ window.FAQ = [
   ["Poskytujete technickou podporu?", "Ano, jako dobrovolnou placenou službu. Rozsah a cena podpory budou upřesněny před spuštěním prodeje."]
 ];
 
-/* Příklady z praxe (programy, které vznikly z Excelu). Bez firemních údajů. */
+/* Příklady (programy z papírů, sešitů a tabulek). Bez firemních údajů. */
 window.PRAXE = [
   { title: "Kartotéka zákazníků", mock: "kart2", icon: "kartoteka",
-    before: "Jedna velká tabulka. Špatně se v ní hledalo a poznámky ležely jinde.",
+    from: ["sesit", "telefon", "excel"],
+    before: "Kontakty v sešitu, v telefonu a v tabulce. Poznámky ležely jinde.",
     after: ["Hledání za zlomek vteřiny", "U zákazníka historie poznámek (kdo a kdy)", "Údaje se doplní z hotových nabídek (PDF)", "Každý má své přihlášení a svá práva"] },
   { title: "Cenové nabídky", mock: "builder", icon: "nabidky",
-    before: "Nabídky ve Wordu a v Excelu. Ceny se počítaly ručně.",
+    from: ["sesit", "word", "excel"],
+    before: "Nabídky ručně, ve Wordu nebo v Excelu. Ceny z hlavy a z kalkulačky.",
     after: ["Nabídka z vašeho ceníku", "Program sám počítá ceny a slevy", "Hotové PDF jedním kliknutím", "Více ceníků a varianty nabídky"] },
   { title: "Faktury a sklad", mock: "dash", icon: "sklad",
-    before: "Sdílená tabulka s fakturami a zvlášť sklad.",
+    from: ["papirky", "excel"],
+    before: "Faktury v šanonu a v tabulce, sklad na papírcích.",
     after: ["Faktury, zálohy a dobropisy", "QR kód pro platbu", "Částečné platby a hlídání splatnosti", "Sklad propojený s fakturou", "Export pro účetní"] }
 ];
