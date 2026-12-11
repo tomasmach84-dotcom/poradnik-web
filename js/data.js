@@ -52,14 +52,14 @@ window.PROFESSIONS = [
 ];
 
 window.COMPARE = {
-  general: {
-    title: "Hotové a online programy",
-    items: ["Vy se musíte přizpůsobit programu", "Bez internetu nefungují", "Když jejich služba vypadne, stojí i vaše práce", "Účet na internetu, na který se dá útočit", "Měsíční poplatky"]
-  },
-  ours: {
-    title: "Pořadník",
-    items: ["Program se přizpůsobí vám a vašim zvyklostem", "Běží ve vašem počítači, i bez internetu", "Spadne síť? Řemeslo jede dál", "Žádný online účet, data u vás", "Zaplatíte jednou"]
-  }
+  head: ["Hotový nebo online program", "Pořadník"],
+  rows: [
+    ["Přizpůsobujete se vy", "Přizpůsobíme se my"],
+    ["Data v cizím cloudu", "Data ve vašem počítači"],
+    ["Bez internetu nefunguje", "Funguje i bez internetu"],
+    ["Měsíční poplatek", "Zaplatíte jednou"],
+    ["Zpráva „předplatné vám končí“", "Program je váš napořád"]
+  ]
 };
 
 window.STEPS = [
@@ -76,9 +76,9 @@ window.FAQ = [
   ["Je to online CRM nebo systém napojený na účetnictví?", "Ne. Jsou to jednoduché programy pro Windows, které běží u vás v počítači. Nejsou propojené s účetnictvím ani s internetovými systémy. Jsou určené pro živnostníky a malé firmy, které dnes pracují s papírem, Excelem a Wordem. Pro velké firmy s desítkami zaměstnanců nejsou."],
   ["Potřebuji k používání internet?", "Ne. Program běží přímo ve vašem počítači a pro běžnou práci internet nepotřebuje. Výpadek internetu ani výpadek cizí služby vás nezastaví. Připojení se hodí jen při stahování programu nebo aktualizace."],
   ["Kde jsou uložena moje data?", "Lokálně, na vašem počítači nebo na vašem vlastním firemním úložišti (například na síťovém disku). Nepotřebujeme je ukládat na našich serverech."],
-  ["Platím každý měsíc?", "Ne. Licenci kupujete jednou a k zakoupené verzi programu ji máte bez časového omezení. Žádné povinné měsíční poplatky za používání neexistují."],
+  ["Platím každý měsíc?", "Ne. Zaplatíte jednou a zakoupenou verzi máte bez časového omezení. Žádné předplatné, žádné měsíční poplatky a žádná zpráva, že vám něco končí."],
   ["Mohu aplikaci používat na více počítačích?", "Podmínky počtu zařízení upřesníme u každé aplikace. Základní licence počítá s používáním ve vaší firmě, rozšíření na více počítačů je věc domluvy. (Podmínky se před spuštěním prodeje doplní.)"],
-  ["Musím se učit nové postupy?", "Ne, a to je hlavní myšlenka. Program upravíme podle toho, jak pracujete dnes: s vašimi pojmy, sloupci a podobou nabídek. Rozsah úprav se vždy domluví předem."],
+  ["Musím se učit nové postupy?", "Ne, a to je hlavní myšlenka. Program se přizpůsobí tomu, jak pracujete dnes: vašim pojmům, sloupcům a podobě nabídek. Když narazíme na něco, co jde udělat jednodušeji, poradíme. Rozhodnutí je ale vždycky na vás."],
   ["Co když potřebuji novou funkci?", "Napište nám. Úpravy a doplnění děláme od 990 Kč podle složitosti. Cenu uslyšíte předem."],
   ["Jak probíhá aktualizace?", "Aktualizace jsou dobrovolné. Používáte zakoupenou verzi, dokud chcete. Pokud si novější verzi přejete, nabídneme vám ji za dohodnutých podmínek."],
   ["Co když změním počítač?", "Program nainstalujete na nový počítač a přenesete do něj soubor s daty. Postup vám v případě potřeby poradíme."],

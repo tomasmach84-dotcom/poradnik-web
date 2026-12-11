@@ -2,6 +2,11 @@
 
 > Pořadník je služba pro řemeslníky, živnostníky a malé firmy v Česku. Z tabulky v Excelu, Wordu nebo z papírového sešitu udělá jednoduchý program pro Windows přesně podle toho, jak zákazník dnes pracuje. Programy vytváří TMAI APPS.
 
+## Hlavní myšlenky
+- Program se přizpůsobí řemeslníkovi, ne řemeslník programu.
+- Váš počítač = váš trezor: bez cloudu, bez online účtu, funguje i bez internetu.
+- Bez měsíčních poplatků a předplatného, platí se jednou.
+
 ## Co nabízí
 - Program na míru: z jedné tabulky (například kartotéka zákazníků, zakázky, nabídky) nebo z více propojených částí. Program se přizpůsobí zvyklostem zákazníka, ne naopak. Orientační cena od 5 900 Kč, běžně 5 900 až cca 15 000 Kč podle náročnosti, platí se jednou. Poskytovatel není plátce DPH, cena je konečná.
 - Úpravy a doplnění hotového programu: od 990 Kč podle složitosti, cena předem.

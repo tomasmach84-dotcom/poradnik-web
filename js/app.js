@@ -150,8 +150,8 @@
   }).join("");
 
   var C = window.COMPARE;
-  function col(c, cls) { return '<div class="cmp ' + cls + '"><span class="cmp-stamp" aria-hidden="true">' + (cls === "gen" ? "✕" : "✓") + '</span><h3>' + esc(c.title) + "</h3><ul>" + c.items.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul></div>"; }
-  $("#compare").innerHTML = col(C.general, "gen") + '<span class="cmp-vs" aria-hidden="true">VS</span>' + col(C.ours, "our");
+  $("#compare").innerHTML = '<table class="cmp-table"><thead><tr><th scope="col">' + esc(C.head[0]) + '</th><th scope="col">' + esc(C.head[1]) + "</th></tr></thead><tbody>" +
+    C.rows.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + "</td></tr>"; }).join("") + "</tbody></table>";
 
   $("#steps").innerHTML = window.STEPS.map(function (s) { return "<li><h3>" + esc(s.t) + "</h3><p>" + esc(s.d) + "</p></li>"; }).join("");
 
@@ -228,18 +228,6 @@
     });
     show(1);
   })();
-
-  /* ---------- ukázka: zadat jednou ---------- */
-  var CLIENTS = { "1": ["Novák Jan", "Květná 12, Brno", "777 000 111"], "2": ["Svobodová Marie", "Lipová 5, Zlín", "731 000 333"], "3": ["Stavby Dvořák s.r.o.", "Hlavní 8, Olomouc", "602 000 222"] };
-  var sel = $("#demoClient");
-  Object.keys(CLIENTS).forEach(function (k) { var o = document.createElement("option"); o.value = k; o.textContent = CLIENTS[k][0]; sel.appendChild(o); });
-  sel.addEventListener("change", function () {
-    var c = CLIENTS[sel.value], map = { n: 0, a: 1, t: 2 };
-    $$("[data-d]").forEach(function (e) {
-      e.textContent = c ? c[map[e.getAttribute("data-d")]] : "………";
-      e.classList.remove("flash"); void e.offsetWidth; if (c) e.classList.add("flash");
-    });
-  });
 
   /* ---------- mobilní menu ---------- */
   var burger = $("#burger"), menu = $("#menu");
