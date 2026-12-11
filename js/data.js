@@ -9,9 +9,9 @@ window.SITE = {
   brandShort: "Pořadník",
   tagline: "Jednoduché programy pro řemeslníky a malé firmy",
   contact: {
-    email: "info@priklad.cz",    // TODO: skutečný e-mail
-    phone: "+420 000 000 000",   // TODO: skutečný telefon
-    company: "Firemní údaje doplníme (název, IČO, sídlo)"
+    email: "info@mujporadnik.cz",
+    phone: "",   // telefon doplnit, až bude (prázdný se na webu nezobrazí)
+    company: "Programy vytváří TMAI APPS"
   },
   currency: "Kč"
 };

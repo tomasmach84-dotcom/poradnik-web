@@ -12,6 +12,7 @@
   $$("[data-brand-short]").forEach(function (e) { e.textContent = S.brandShort; });
   $$("[data-tagline]").forEach(function (e) { e.textContent = S.tagline; });
   $$("[data-contact]").forEach(function (e) { e.textContent = S.contact[e.getAttribute("data-contact")]; });
+  if (!S.contact.phone) $$(".ph-line").forEach(function (e) { e.hidden = true; });
 
   /* ---------- ikony profesí ---------- */
   var ICONS = {
@@ -383,7 +384,7 @@
   window.addEventListener("hashchange", route);
   route();
 
-  /* ---------- formulář s validací (demo) ---------- */
+  /* ---------- poptávkový formulář (odesílá přes Web3Forms na info@mujporadnik.cz) ---------- */
   var form = $("#contactForm"), result = $("#formResult");
   function setErr(id, msg) { var e = $("#e-" + id), f = $("#f-" + id); e.textContent = msg || ""; f.setAttribute("aria-invalid", msg ? "true" : "false"); return !msg; }
   function validate() {
@@ -404,9 +405,27 @@
       var bad = $('[aria-invalid="true"]', form); if (bad) bad.focus();
       return;
     }
-    result.textContent = "Děkujeme, formulář je v pořádku. Toto je ale pouze prototyp: zpráva se nikam neodeslala. Napište nám prosím na " + S.contact.email + ".";
-    result.classList.add("ok");
-    result.focus();
+    var v = function (n) { return form.elements[n].value.trim(); };
+    var btn = $("#formBtn"), label = btn.textContent;
+    btn.disabled = true; btn.textContent = "Odesílám…";
+    var appSel = form.elements.app, appTxt = appSel.options[appSel.selectedIndex] ? appSel.options[appSel.selectedIndex].text : "";
+    var body = {
+      access_key: "a2d655c9-5a88-4915-9863-82a3384c3513",
+      subject: "Poptávka z webu mujporadnik.cz od " + v("name"),
+      from_name: "Web Pořadník",
+      name: v("name"), email: v("email"), phone: v("phone"), company: v("company"),
+      zajem: appTxt, message: v("msg"), botcheck: form.elements.botcheck.checked ? "1" : ""
+    };
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(body)
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.success) throw new Error("fail");
+      result.textContent = "Děkujeme, poptávku jsme přijali. Ozveme se vám co nejdřív.";
+      result.classList.add("ok"); form.reset();
+    }).catch(function () {
+      result.textContent = "Zprávu se nepodařilo odeslat. Napište nám prosím přímo na " + S.contact.email + ".";
+      result.classList.add("bad");
+    }).then(function () { btn.disabled = false; btn.textContent = label; result.focus(); });
   });
   form.addEventListener("input", function (e) { if (e.target.getAttribute("aria-invalid") === "true") validate(); });
 })();

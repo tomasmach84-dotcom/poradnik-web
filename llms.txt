@@ -28,4 +28,4 @@ Truhláři, topenáři, instalatéři, elektrikáři, stavaři, údržbáři, se
 Program běží v počítači zákazníka s Windows. Data zůstávají u zákazníka, ne na serverech poskytovatele.
 
 ## Stav
-Web je zatím prototyp. Ceny a podmínky jsou orientační a před zahájením prodeje se upřesní.
+Ceny jsou orientační, konečnou cenu vždy upřesníme předem. Kontakt: info@mujporadnik.cz.
