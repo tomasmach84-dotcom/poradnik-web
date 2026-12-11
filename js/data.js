@@ -16,38 +16,27 @@ window.SITE = {
   currency: "Kč"
 };
 
-/* Ceny: číslo v Kč bez DPH/s DPH upřesnit. Zatím demonstrační. */
+/* Cena: rozpětí od-do. Nejsme plátci DPH, cena je konečná (změnit, až se to změní). */
 window.PRODUCTS = [
   {
-    id: "zakladni", thumb: "zakazky",
-    name: "Základní pomocník",
-    benefit: "Jeden jednoduchý program přesně pro vás",
-    short: "Zkopírujeme jednu vaši tabulku do programu a zautomatizujeme ji. Pracujete po svém, jen bez opisování.",
-    forWhom: "Pro řemeslníky a drobné živnostníky, kteří chtějí zrušit opisování a mít pořádek v jedné věci.",
-    price: 10000,
-    problem: "Zákazníky, zakázky nebo nabídky vedete v papíru či Excelu a pořád dokola je přepisujete. Chcete jednoduchou pomoc, ne velký systém.",
-    features: ["Podle vašeho Excelu nebo sešitu", "Vaše názvy a postupy, žádná šablona", "Tisk a PDF"],
-    examples: ["zakaznici", "zakazky", "nabidky", "material"],
-    examplesNote: "Vyberete si jednu z oblastí. Takto mohou vypadat:"
-  },
-  {
-    id: "rozsireny", thumb: "nabidky",
-    name: "Rozšířený pomocník",
-    benefit: "Více věcí propojených dohromady",
-    short: "Zkopírujeme víc vašich tabulek a propojíme je. Zákazníka zadáte jednou a objeví se všude.",
-    forWhom: "Pro menší firmy a živnostníky, kteří řeší víc věcí najednou a chtějí je mít propojené.",
-    price: 20000,
-    problem: "Máte víc tabulek a sešitů a v každém stejné údaje. Hledáte, co jste komu slíbili, a nabídky skládáte ručně.",
-    features: ["Více vašich tabulek propojených", "Zákazník se doplní všude sám", "Nabídky s výpočtem a PDF"],
+    id: "program", thumb: "zakazky",
+    name: "Váš program na míru",
+    benefit: "Program se přizpůsobí vám, ne vy jemu",
+    short: "Zkopírujeme vaši tabulku nebo sešit do programu a zautomatizujeme. Vaše názvy, vaše postupy. Běží ve vašem počítači, i bez internetu.",
+    forWhom: "Pro řemeslníky, živnostníky a malé firmy, které dnes jedou na papíru, Excelu a Wordu.",
+    priceFrom: 5900, priceTo: 15000,
+    priceNote: "Obvykle 6 až 15 tisíc podle rozsahu. Přesnou cenu řekneme předem.",
+    vatNote: "Nejsme plátci DPH, cena je konečná.",
+    problem: "Zákazníky, zakázky nebo nabídky vedete v papíru či Excelu a pořád dokola je přepisujete. Hotové programy vás nutí pracovat podle nich a online služby bez internetu nefungují.",
+    features: ["Podle vašeho Excelu nebo sešitu", "Vaše názvy a postupy, žádná šablona", "Funguje i bez internetu", "Tisk a PDF"],
     examples: ["zakaznici", "zakazky", "nabidky", "servis", "material"],
-    examplesNote: "Spojíme tolik částí, kolik potřebujete. Takto mohou vypadat:"
+    examplesNote: "Jednu oblast, nebo víc propojených. Takto mohou vypadat:"
   }
 ];
 
 window.SERVICES = {
   title: "Úpravy a doplnění",
-  priceFrom: 1500,
-  priceTo: 5000,
+  priceFrom: 990,
   text: "Chcete po čase něco přidat nebo změnit? Tiskopis, sloupec, import z Excelu, malou funkci. Cenu řekneme předem."
 };
 
@@ -64,12 +53,12 @@ window.PROFESSIONS = [
 
 window.COMPARE = {
   general: {
-    title: "Čím nejsme",
-    items: ["Online CRM systém", "Napojení na účetnictví a e-shopy", "Řešení pro firmy s desítkami zaměstnanců", "Předplatné a měsíční poplatky"]
+    title: "Hotové a online programy",
+    items: ["Vy se musíte přizpůsobit programu", "Bez internetu nefungují", "Když jejich služba vypadne, stojí i vaše práce", "Účet na internetu, na který se dá útočit", "Měsíční poplatky"]
   },
   ours: {
-    title: "Čím jsme",
-    items: ["První pomoc pro ty, kdo dnes jedou na papíru, Excelu a Wordu", "Každý program je originál, žádná šablona", "Kopie vašich zvyklostí, jen zautomatizovaná", "Jednorázová cena a data u vás"]
+    title: "Pořadník",
+    items: ["Program se přizpůsobí vám a vašim zvyklostem", "Běží ve vašem počítači, i bez internetu", "Spadne síť? Řemeslo jede dál", "Žádný online účet, data u vás", "Zaplatíte jednou"]
   }
 };
 
@@ -81,16 +70,16 @@ window.STEPS = [
 ];
 
 window.FAQ = [
-  ["Kolik stojí program na míru?", "Základní pomocník (jeden program z jedné vaší tabulky) stojí 10 000 Kč. Rozšířený pomocník (více propojených tabulek, například zákazníci, zakázky a nabídky) stojí 20 000 Kč. Platí se jednou, bez měsíčních poplatků. Pozdější úpravy stojí 1 500 až 5 000 Kč podle složitosti. Ceny jsou zatím orientační."],
+  ["Kolik stojí program na míru?", "Od 5 900 Kč, obvykle 6 až 15 tisíc podle rozsahu (jedna tabulka, nebo víc propojených částí). Přesnou cenu řekneme předem. Platí se jednou, bez měsíčních poplatků. Pozdější úpravy od 990 Kč. Nejsme plátci DPH, cena je konečná. Ceny jsou zatím orientační."],
   ["Pro koho je Pořadník určený?", "Pro řemeslníky, živnostníky a malé firmy, které dnes vedou zákazníky, zakázky, nabídky nebo sklad v Excelu, ve Wordu nebo na papíře. Například truhláře, topenáře, elektrikáře, stavaře, údržbáře nebo servisní techniky."],
-  ["Čím se liší od hotového programu nebo aplikace z internetu?", "Hotový program vás nutí pracovat podle něj. My děláme opak: zkopírujeme vaši tabulku, vaše názvy a postupy a jen je zautomatizujeme. Každý program je originál a běží ve vašem počítači."],
+  ["Čím se liší od hotového programu nebo aplikace z internetu?", "Hotový program vás nutí pracovat podle něj. My děláme opak: přizpůsobíme se vám. Zkopírujeme vaši tabulku, vaše názvy a postupy a jen je zautomatizujeme. Program běží ve vašem počítači, takže nezávisí na internetu ani na cizím serveru. Když vypadne síť nebo cloudová služba, pracujete dál."],
   ["Je to online CRM nebo systém napojený na účetnictví?", "Ne. Jsou to jednoduché programy pro Windows, které běží u vás v počítači. Nejsou propojené s účetnictvím ani s internetovými systémy. Jsou určené pro živnostníky a malé firmy, které dnes pracují s papírem, Excelem a Wordem. Pro velké firmy s desítkami zaměstnanců nejsou."],
-  ["Potřebuji k používání internet?", "Ne. Aplikace běží přímo ve vašem počítači a pro běžnou práci internet nepotřebuje. Připojení se může hodit jen při stahování programu nebo aktualizace."],
+  ["Potřebuji k používání internet?", "Ne. Program běží přímo ve vašem počítači a pro běžnou práci internet nepotřebuje. Výpadek internetu ani výpadek cizí služby vás nezastaví. Připojení se hodí jen při stahování programu nebo aktualizace."],
   ["Kde jsou uložena moje data?", "Lokálně, na vašem počítači nebo na vašem vlastním firemním úložišti (například na síťovém disku). Nepotřebujeme je ukládat na našich serverech."],
   ["Platím každý měsíc?", "Ne. Licenci kupujete jednou a k zakoupené verzi programu ji máte bez časového omezení. Žádné povinné měsíční poplatky za používání neexistují."],
   ["Mohu aplikaci používat na více počítačích?", "Podmínky počtu zařízení upřesníme u každé aplikace. Základní licence počítá s používáním ve vaší firmě, rozšíření na více počítačů je věc domluvy. (Podmínky se před spuštěním prodeje doplní.)"],
   ["Musím se učit nové postupy?", "Ne, a to je hlavní myšlenka. Program upravíme podle toho, jak pracujete dnes: s vašimi pojmy, sloupci a podobou nabídek. Rozsah úprav se vždy domluví předem."],
-  ["Co když potřebuji novou funkci?", "Napište nám. Úpravy a doplnění děláme podle složitosti za 1 500 až 5 000 Kč. Cenu uslyšíte předem."],
+  ["Co když potřebuji novou funkci?", "Napište nám. Úpravy a doplnění děláme od 990 Kč podle složitosti. Cenu uslyšíte předem."],
   ["Jak probíhá aktualizace?", "Aktualizace jsou dobrovolné. Používáte zakoupenou verzi, dokud chcete. Pokud si novější verzi přejete, nabídneme vám ji za dohodnutých podmínek."],
   ["Co když změním počítač?", "Program nainstalujete na nový počítač a přenesete do něj soubor s daty. Postup vám v případě potřeby poradíme."],
   ["Jak funguje zálohování?", "Data jsou běžné soubory ve vámi zvolené složce. O zálohování si rozhodujete sami, například kopií na externí disk nebo na firemní úložiště. Doporučení k zálohování vám rádi předáme."],

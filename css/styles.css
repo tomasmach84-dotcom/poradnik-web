@@ -190,6 +190,8 @@ p{margin:0 0 1em}
 .product .pr-banner{position:relative;height:190px}
 .product .tag{position:absolute;left:16px;top:16px;background:#fff;border:2px solid var(--ink);color:var(--ink)}
 .product-2{border:3px solid var(--cta)}
+.product-cards.one{grid-template-columns:minmax(0,1fr);max-width:720px;margin-left:auto;margin-right:auto}
+.product-cards.one .price>small{max-width:320px}
 .product-2 .pr-banner{margin:-22px -22px 18px}
 .product-2 .tag{background:var(--cta)}
 .product h3{font-size:1.6rem;margin:0 0 2px}
@@ -220,7 +222,7 @@ p{margin:0 0 1em}
 .cmp ul{list-style:none;padding:0;margin:0}
 .cmp li{position:relative;padding:10px 0 10px 36px;border-bottom:1px dashed var(--line);font-weight:600;color:var(--ink)}
 .cmp li:last-child{border-bottom:0}
-.cmp.gen li{color:#7a8597;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.cmp.gen li{color:#5b6576}
 .cmp li::before{top:10px!important}
 .cmp.gen li::before{content:"✕";position:absolute;left:0;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:800;color:#fff;background:linear-gradient(180deg,#ef4444,#b91c1c);box-shadow:0 2px 0 #7f1d1d}
 .cmp-stamp{position:absolute;right:18px;top:-20px;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;font-weight:900;color:#fff;border:4px solid #fff;box-shadow:0 4px 12px rgba(1,24,45,.2)}
