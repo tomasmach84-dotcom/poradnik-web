@@ -788,3 +788,15 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#d03a41}
 /* telefony v ukázce menší, ať ukázka nezabírá tolik místa */
 .ph-wrap .phone{zoom:.82}
 @media (max-width:620px){.ph-wrap{flex-wrap:nowrap!important;gap:10px!important;justify-content:center}.ph-wrap .phone{zoom:.6}}
+/* === Ještě kratší === */
+.way-pic{height:112px}
+.uk-screen{max-width:980px}
+.ukazky{margin-top:40px}
+.section>.wrap>.big-line{margin-top:28px}
+.section-lead{margin-bottom:30px}
+@media(max-width:700px){
+  .way-pic{height:92px}
+  .strip-grid{padding:14px 18px;gap:10px}
+  .product-2 .pr-banner{max-height:150px}
+  .product-2 .pr-banner svg{height:120px}
+}
