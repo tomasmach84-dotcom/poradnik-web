@@ -416,9 +416,9 @@
       name: v("name"), email: v("email"), phone: v("phone"), company: v("company"),
       zajem: appTxt, message: v("msg"), botcheck: form.elements.botcheck.checked ? "1" : ""
     };
-    fetch("https://api.web3forms.com/submit", {
-      method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(body)
-    }).then(function (r) { return r.json(); }).then(function (j) {
+    var fd = new FormData();
+    Object.keys(body).forEach(function (k) { fd.append(k, body[k]); });
+    fetch("https://api.web3forms.com/submit", { method: "POST", body: fd }).then(function (r) { return r.json(); }).then(function (j) {
       if (!j || !j.success) throw new Error("fail");
       result.textContent = "Děkujeme, poptávku jsme přijali. Ozveme se vám co nejdřív.";
       result.classList.add("ok"); form.reset();
