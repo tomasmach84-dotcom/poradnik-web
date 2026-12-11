@@ -77,6 +77,7 @@ window.FAQ = [
   ["Potřebuji k používání internet?", "Ne. Program běží přímo ve vašem počítači a pro běžnou práci internet nepotřebuje. Výpadek internetu ani výpadek cizí služby vás nezastaví. Připojení se hodí jen při stahování programu nebo aktualizace."],
   ["Kde jsou uložena moje data?", "Lokálně, na vašem počítači nebo na vašem vlastním firemním úložišti (například na síťovém disku). Nepotřebujeme je ukládat na našich serverech."],
   ["Platím každý měsíc?", "Ne. Zaplatíte jednou a zakoupenou verzi máte bez časového omezení. Žádné předplatné, žádné měsíční poplatky a žádná zpráva, že vám něco končí."],
+  ["Co se stane, když přestanu platit?", "Nic, protože žádné předplatné neplatíte. Zaplatíte jednou a program i všechna data zůstávají vaše. Nikdo vám je nevypne ani nezamkne."],
   ["Mohu aplikaci používat na více počítačích?", "Podmínky počtu zařízení upřesníme u každé aplikace. Základní licence počítá s používáním ve vaší firmě, rozšíření na více počítačů je věc domluvy. (Podmínky se před spuštěním prodeje doplní.)"],
   ["Musím se učit nové postupy?", "Ne, a to je hlavní myšlenka. Program se přizpůsobí tomu, jak pracujete dnes: vašim pojmům, sloupcům a podobě nabídek. Když narazíme na něco, co jde udělat jednodušeji, poradíme. Rozhodnutí je ale vždycky na vás."],
   ["Co když potřebuji novou funkci?", "Napište nám. Úpravy a doplnění děláme od 990 Kč podle složitosti. Cenu uslyšíte předem."],
