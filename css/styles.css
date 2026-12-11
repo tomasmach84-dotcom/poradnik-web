@@ -693,3 +693,20 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#d03a41}
 .bub.pic{max-width:58%}
 .ph-island{width:72px;margin-left:-36px;height:23px}
 .ph-status{padding:12px 18px 6px 26px}.ph-ico{gap:3px}.ph-ico svg{transform:scale(.88)}.ph-bat{width:21px}
+/* mobil v2: kovový rám, boční tlačítka, výřez s kamerou, odlesk, čárka dole */
+.phone{position:relative;width:262px;height:538px;padding:4px;border-radius:50px;background:linear-gradient(135deg,#e4e7ec 0%,#9aa1ad 22%,#eef0f3 48%,#8b93a0 75%,#d5d9df 100%);box-shadow:0 30px 50px -20px rgba(1,24,45,.45),0 8px 18px rgba(1,24,45,.18)}
+.phone::before{content:"";position:absolute;inset:4px;border-radius:46px;background:#05070c;z-index:0}
+.phone>.ph-screen{position:absolute;inset:13px;height:auto;border-radius:37px;z-index:1}
+.phone>.ph-screen::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 32%);z-index:5}
+.phone>.ph-screen::before{content:"";position:absolute;bottom:7px;left:50%;width:96px;height:4px;margin-left:-48px;border-radius:3px;background:#111827;opacity:.75;z-index:4}
+.ph-btn{position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#7c8492,#c9ced6)}
+.ph-btn.l1{left:-3px;top:96px;height:26px}.ph-btn.l2{left:-3px;top:140px;height:48px}.ph-btn.l3{left:-3px;top:198px;height:48px}
+.ph-btn.r1{right:-3px;top:150px;height:74px;background:linear-gradient(270deg,#7c8492,#c9ced6)}
+.ph-island{top:10px;width:88px;height:26px;margin-left:-44px;background:#000;box-shadow:inset 0 0 0 1px #1f2937}
+.ph-island::after{content:"";position:absolute;right:9px;top:7px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3b5bdb 0 2px,#111a2e 3px,#050810 6px)}
+.ph-status{padding:13px 20px 4px 26px;height:44px}
+.ch-input{margin-bottom:22px}.nt-foot{padding-bottom:22px}
+@media (max-width:620px){.phone{width:244px;height:502px}}
+.ph-btn{width:6px;background:linear-gradient(90deg,#5b6270,#aeb4bf);box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.ph-btn.l1,.ph-btn.l2,.ph-btn.l3{left:-5px}
+.ph-btn.r1{right:-5px;background:linear-gradient(270deg,#5b6270,#aeb4bf)}
