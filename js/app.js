@@ -237,6 +237,36 @@
     show(1);
   })();
 
+  /* ---------- ukázky programů: samy se střídají ---------- */
+  (function () {
+    var tabs = $$(".uk-tab"), imgs = $$(".uk-img"), box = $("#ukazky"), cur = 0, timer = null, paused = false, visible = false, STEP = 4000;
+    if (!tabs.length || !box) return;
+    function show(i) {
+      cur = i;
+      tabs.forEach(function (t, k) {
+        t.setAttribute("aria-pressed", k === i);
+        t.classList.remove("run"); void t.offsetWidth;
+        if (k === i && !paused) t.classList.add("run");
+      });
+      imgs.forEach(function (im, k) { im.classList.toggle("on", k === i); });
+    }
+    function plan() {
+      clearTimeout(timer);
+      if (paused || !visible) return;
+      timer = setTimeout(function () { show((cur + 1) % tabs.length); plan(); }, STEP);
+    }
+    function pause(on) { paused = on; tabs[cur].classList.toggle("run", !on); plan(); }
+    tabs.forEach(function (t, i) { t.addEventListener("click", function () { show(i); plan(); }); });
+    box.addEventListener("mouseenter", function () { pause(true); });
+    box.addEventListener("mouseleave", function () { pause(false); show(cur); plan(); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) {
+        var was = visible; visible = en[0].isIntersecting;
+        if (visible && !was) { show(cur); plan(); } else if (!visible) clearTimeout(timer);
+      }, { threshold: 0.3 }).observe(box);
+    } else { visible = true; plan(); }
+  })();
+
   /* ---------- jak vedete zakázky: přepínání ukázek ---------- */
   (function () {
     var ways = $$(".way"), sec = $("#excel"), cur = 0, timer = null, paused = false, visible = false, STEP = 3000;
