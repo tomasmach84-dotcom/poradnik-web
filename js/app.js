@@ -238,13 +238,42 @@
   })();
 
   /* ---------- jak vedete zakázky: přepínání ukázek ---------- */
-  $$(".way").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var w = b.getAttribute("data-way");
-      $$(".way").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+  (function () {
+    var ways = $$(".way"), sec = $("#excel"), cur = 0, timer = null, paused = false, visible = false, STEP = 6000;
+    if (!ways.length) return;
+    function show(i) {
+      cur = i;
+      var w = ways[i].getAttribute("data-way");
+      ways.forEach(function (x, k) {
+        x.setAttribute("aria-pressed", k === i);
+        x.classList.remove("run"); void x.offsetWidth;
+        if (k === i && !paused) x.classList.add("run");
+      });
       $$(".chaos-panel").forEach(function (p) { p.hidden = p.getAttribute("data-way") !== w; });
-    });
-  });
+    }
+    function plan() {
+      clearTimeout(timer);
+      if (paused || !visible) return;
+      timer = setTimeout(function () { show((cur + 1) % ways.length); plan(); }, STEP);
+    }
+    function pause(on) {
+      paused = on;
+      ways[cur].classList.toggle("run", !on);
+      plan();
+    }
+    ways.forEach(function (b, i) { b.addEventListener("click", function () { show(i); plan(); }); });
+    var area = $("#chaos");
+    area.addEventListener("mouseenter", function () { pause(true); });
+    area.addEventListener("mouseleave", function () { pause(false); show(cur); plan(); });
+    area.addEventListener("focusin", function () { pause(true); });
+    area.addEventListener("focusout", function () { pause(false); show(cur); plan(); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) {
+        var was = visible; visible = en[0].isIntersecting;
+        if (visible && !was) { show(cur); plan(); } else if (!visible) clearTimeout(timer);
+      }, { threshold: 0.25 }).observe(sec);
+    } else { visible = true; plan(); }
+  })();
 
   /* ---------- mobilní menu ---------- */
   var burger = $("#burger"), menu = $("#menu");
