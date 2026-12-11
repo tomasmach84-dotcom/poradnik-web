@@ -800,3 +800,13 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#d03a41}
   .product-2 .pr-banner{max-height:150px}
   .product-2 .pr-banner svg{height:120px}
 }
+
+/* právní stránky */
+.legal{max-width:820px;padding:calc(var(--hdr) + 36px) 20px 64px;color:var(--text);line-height:1.7}
+.legal h1{font-size:clamp(1.7rem,4vw,2.3rem);color:var(--navy);margin:0 0 18px}
+.legal h2{font-size:1.15rem;color:var(--navy);margin:28px 0 8px}
+.legal ul{padding-left:22px}
+.legal .lead{font-size:1.05rem}
+.legal-box{background:var(--alt);border:1px solid var(--line);border-radius:var(--r-sm);padding:6px 22px;margin:18px 0}
+.site-footer .fine a{color:var(--muted);text-decoration:underline}
+.form-priv a{color:inherit;text-decoration:underline}
