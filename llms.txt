@@ -1,6 +1,6 @@
 # Pořadník
 
-> Pořadník je služba pro řemeslníky, živnostníky a malé firmy v Česku. Z tabulky v Excelu, Wordu nebo z papírového sešitu udělá jednoduchý program pro Windows přesně podle toho, jak zákazník dnes pracuje. Programy vytváří TMAI APPS.
+> Pořadník je služba pro řemeslníky, živnostníky a malé firmy v Česku. Ze sešitu, papírků, Excelu nebo Wordu udělá jednoduchý program pro Windows přesně podle toho, jak zákazník dnes pracuje. Programy vytváří TMAI APPS.
 
 ## Hlavní myšlenky
 - Program se přizpůsobí řemeslníkovi, ne řemeslník programu.
@@ -13,7 +13,7 @@
 - Program běží v počítači zákazníka a funguje i bez internetu, takže ho nezastaví výpadek sítě ani cloudové služby.
 
 ## Pro koho
-Truhláři, topenáři, instalatéři, elektrikáři, stavaři, údržbáři, servisní technici a další živnostníci, kteří dnes vedou evidenci v Excelu, Wordu nebo na papíře.
+Truhláři, topenáři, instalatéři, elektrikáři, stavaři, údržbáři, servisní technici a další živnostníci, kteří dnes vedou zakázky v sešitu, na papírcích, v Excelu, ve Wordu nebo v hlavě.
 
 ## Čím Pořadník není
 - Není to online CRM ani cloudová služba.

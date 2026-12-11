@@ -115,6 +115,15 @@ p{margin:0 0 1em}
 /* 7) Sekce: Excel */
 .xl-count{display:inline-block;font-weight:700;color:#8a2c0d;background:#fff4d6;padding:8px 14px;border-radius:var(--r-sm);margin:6px 0 0}
 
+/* Jak vedete zakázky dnes */
+.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:0 0 28px}
+.way{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;gap:4px}
+.way svg{color:var(--ink);margin-bottom:6px}
+.way b{color:var(--ink);font-size:1.05rem}
+.way span{color:var(--muted);font-size:.92rem}
+.ways-note{color:var(--muted);margin:0 0 14px}
+@media (max-width:860px){.ways{grid-template-columns:1fr 1fr}}
+
 /* Z Excelu do programu */
 .praxe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .praxe-card{padding:22px;display:grid;grid-template-rows:auto auto minmax(92px,auto) auto auto auto 1fr;min-width:0;overflow:hidden}

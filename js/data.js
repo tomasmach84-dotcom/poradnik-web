@@ -22,13 +22,13 @@ window.PRODUCTS = [
     id: "program", thumb: "zakazky",
     name: "Váš program na míru",
     benefit: "Program se přizpůsobí vám, ne vy jemu",
-    short: "Zkopírujeme vaši tabulku nebo sešit do programu a zautomatizujeme. Vaše názvy, vaše postupy. Běží ve vašem počítači, i bez internetu.",
-    forWhom: "Pro řemeslníky, živnostníky a malé firmy, které dnes jedou na papíru, Excelu a Wordu.",
+    short: "Převedeme váš sešit, papíry nebo tabulku do programu a zautomatizujeme. Vaše názvy, vaše postupy. Běží ve vašem počítači, i bez internetu.",
+    forWhom: "Pro řemeslníky, živnostníky a malé firmy, které dnes jedou na sešitu, papírcích, Excelu nebo Wordu.",
     priceFrom: 5900, priceTo: 15000,
     priceNote: "Běžně 5 900 až cca 15 000 Kč podle náročnosti. Přesnou cenu řekneme předem.",
     vatNote: "Nejsme plátci DPH, cena je konečná.",
-    problem: "Zákazníky, zakázky nebo nabídky vedete v papíru či Excelu a pořád dokola je přepisujete. Hotové programy vás nutí pracovat podle nich a online služby bez internetu nefungují.",
-    features: ["Podle vašeho Excelu nebo sešitu", "Vaše názvy a postupy, žádná šablona", "Funguje i bez internetu", "Tisk a PDF"],
+    problem: "Zákazníky, zakázky nebo nabídky vedete v sešitu, na papírcích nebo v Excelu a pořád dokola je přepisujete. Hotové programy vás nutí pracovat podle nich a online služby bez internetu nefungují.",
+    features: ["Podle vašeho sešitu, papírů nebo Excelu", "Vaše názvy a postupy, žádná šablona", "Funguje i bez internetu", "Tisk a PDF"],
     examples: ["zakaznici", "zakazky", "nabidky", "servis", "material"],
     examplesNote: "Jednu oblast, nebo víc propojených. Takto mohou vypadat:"
   }
@@ -63,7 +63,7 @@ window.COMPARE = {
 };
 
 window.STEPS = [
-  { t: "Ukážete svůj Excel", d: "Tabulku, sešit nebo postup, jak dnes pracujete." },
+  { t: "Ukážete, jak to vedete", d: "Sešit, papírky, tabulku, nebo nám to jen popíšete." },
   { t: "Zkopírujeme a zautomatizujeme", d: "Program ušijeme podle vašich zvyklostí. Cenu znáte předem." },
   { t: "Nainstalujete", d: "Do počítače s Windows. Poradíme." },
   { t: "Pracujete po svém", d: "Zaplatíte jednou. Máte víc času na řemeslo." }
@@ -71,9 +71,9 @@ window.STEPS = [
 
 window.FAQ = [
   ["Kolik stojí program na míru?", "Od 5 900 Kč, běžně 5 900 až cca 15 000 Kč podle náročnosti (jedna tabulka, nebo víc propojených částí). Přesnou cenu řekneme předem. Platí se jednou, bez měsíčních poplatků. Pozdější úpravy od 990 Kč. Nejsme plátci DPH, cena je konečná. Ceny jsou zatím orientační."],
-  ["Pro koho je Pořadník určený?", "Pro řemeslníky, živnostníky a malé firmy, které dnes vedou zákazníky, zakázky, nabídky nebo sklad v Excelu, ve Wordu nebo na papíře. Například truhláře, topenáře, elektrikáře, stavaře, údržbáře nebo servisní techniky."],
-  ["Čím se liší od hotového programu nebo aplikace z internetu?", "Hotový program vás nutí pracovat podle něj. My děláme opak: přizpůsobíme se vám. Zkopírujeme vaši tabulku, vaše názvy a postupy a jen je zautomatizujeme. Program běží ve vašem počítači, takže nezávisí na internetu ani na cizím serveru. Když vypadne síť nebo cloudová služba, pracujete dál."],
-  ["Je to online CRM nebo systém napojený na účetnictví?", "Ne. Jsou to jednoduché programy pro Windows, které běží u vás v počítači. Nejsou propojené s účetnictvím ani s internetovými systémy. Jsou určené pro živnostníky a malé firmy, které dnes pracují s papírem, Excelem a Wordem. Pro velké firmy s desítkami zaměstnanců nejsou."],
+  ["Pro koho je Pořadník určený?", "Pro řemeslníky, živnostníky a malé firmy, které dnes vedou zákazníky, zakázky, nabídky, faktury nebo sklad v sešitu, na papírcích, v Excelu nebo ve Wordu. Například truhláře, topenáře, elektrikáře, stavaře, údržbáře nebo servisní techniky."],
+  ["Čím se liší od hotového programu nebo aplikace z internetu?", "Hotový program vás nutí pracovat podle něj. My děláme opak: přizpůsobíme se vám. Převezmeme váš sešit, papíry nebo tabulku, vaše názvy a postupy a jen je zautomatizujeme. Program běží ve vašem počítači, takže nezávisí na internetu ani na cizím serveru. Když vypadne síť nebo cloudová služba, pracujete dál."],
+  ["Je to online CRM nebo systém napojený na účetnictví?", "Ne. Jsou to jednoduché programy pro Windows, které běží u vás v počítači. Nejsou propojené s účetnictvím ani s internetovými systémy. Jsou určené pro živnostníky a malé firmy, které dnes pracují se sešitem, papíry, Excelem nebo Wordem. Pro velké firmy s desítkami zaměstnanců nejsou."],
   ["Potřebuji k používání internet?", "Ne. Program běží přímo ve vašem počítači a pro běžnou práci internet nepotřebuje. Výpadek internetu ani výpadek cizí služby vás nezastaví. Připojení se hodí jen při stahování programu nebo aktualizace."],
   ["Kde jsou uložena moje data?", "Lokálně, na vašem počítači nebo na vašem vlastním firemním úložišti (například na síťovém disku). Nepotřebujeme je ukládat na našich serverech."],
   ["Platím každý měsíc?", "Ne. Zaplatíte jednou a zakoupenou verzi máte bez časového omezení. Žádné předplatné, žádné měsíční poplatky a žádná zpráva, že vám něco končí."],
