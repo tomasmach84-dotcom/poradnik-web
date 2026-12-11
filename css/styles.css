@@ -726,7 +726,7 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#d03a41}
 /* Ukázky programů */
 .ukazky{margin-top:56px}
 .uk-title{font-size:1.5rem;color:var(--ink);margin:0 0 18px;text-align:center}
-.uk-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:900px;margin:0 auto 20px}
+.uk-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:1100px;margin:0 auto 20px}
 .uk-tab{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;text-align:left;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:2px;box-shadow:var(--shadow)}
 .uk-tab b{color:var(--ink);font-size:1.05rem}.uk-tab span{color:var(--muted);font-size:.9rem}
 .uk-tab[aria-pressed="true"]{border-color:var(--cta);box-shadow:0 0 0 2px var(--cta),var(--shadow)}
@@ -735,5 +735,6 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#d03a41}
 .uk-img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
 .uk-img.on{opacity:1}
 .uk-note{text-align:center;margin-top:14px}
-@media (max-width:700px){.uk-tabs{grid-template-columns:1fr}.uk-tab span{display:none}.uk-tabs{grid-template-columns:repeat(3,1fr);gap:6px}.uk-tab{padding:10px;text-align:center}.uk-tab b{font-size:.9rem}}
+@media (max-width:900px){.uk-tab span{display:none}.uk-tab{padding:10px;text-align:center}}
+@media (max-width:700px){.uk-tab span{display:none}.uk-tabs{grid-template-columns:repeat(3,1fr);gap:6px}.uk-tab{padding:10px;text-align:center}.uk-tab b{font-size:.9rem}}
 @media (prefers-reduced-motion:reduce){.uk-img{transition:none}}
