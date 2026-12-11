@@ -11,7 +11,7 @@ Pořadník = pořadí (kdo je na řadě) + pořádek (v papírech).
 - Bez měsíčních poplatků a předplatného, platí se jednou.
 
 ## Co nabízí
-- Program na míru: z jedné tabulky (například kartotéka zákazníků, zakázky, nabídky) nebo z více propojených částí. Program se přizpůsobí zvyklostem zákazníka, ne naopak. Orientační cena od 5 900 Kč, běžně 5 900 až cca 15 000 Kč podle náročnosti, platí se jednou. Poskytovatel není plátce DPH, cena je konečná.
+- Program na míru: z jedné tabulky (například kartotéka zákazníků, zakázky, nabídky) nebo z více propojených částí. Program se přizpůsobí zvyklostem zákazníka, ne naopak. Orientační cena od 4 900 Kč, běžně 4 900 až cca 15 000 Kč podle náročnosti, platí se jednou. Poskytovatel není plátce DPH, cena je konečná.
 - Úpravy a doplnění hotového programu: od 990 Kč podle složitosti, cena předem.
 - Program běží v počítači zákazníka a funguje i bez internetu, takže ho nezastaví výpadek sítě ani cloudové služby.
 
