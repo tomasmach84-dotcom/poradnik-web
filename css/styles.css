@@ -738,3 +738,10 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#d03a41}
 @media (max-width:900px){.uk-tab span{display:none}.uk-tab{padding:10px;text-align:center}}
 @media (max-width:700px){.uk-tab span{display:none}.uk-tabs{grid-template-columns:repeat(3,1fr);gap:6px}.uk-tab{padding:10px;text-align:center}.uk-tab b{font-size:.9rem}}
 @media (prefers-reduced-motion:reduce){.uk-img{transition:none}}
+
+/* úvod vyplní první obrazovku a obsah (postavy i text) je svisle uprostřed */
+@media(min-width:961px){
+  .hero2{display:flex;flex-direction:column;justify-content:center;min-height:min(calc(100vh - 150px),900px);padding-bottom:20px}
+  .h2-grid{align-items:center}
+  .h2-img{height:clamp(360px,min(30vw,calc(100vh - 330px)),520px)}
+}
