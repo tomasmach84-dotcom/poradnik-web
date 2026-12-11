@@ -643,3 +643,10 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#d03a41}
 @media (max-width:520px){.cmp-table{font-size:.95rem}.cmp-table th,.cmp-table td{padding:12px 14px}.cmp-table td+td{padding-left:46px}.cmp-table td+td::before{left:14px}}
 .pr-before{flex-direction:column;gap:8px}
 .cmp-table th img.cmp-logo{display:block;height:34px;width:auto}
+.name-eq{margin:56px auto 0;display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;text-align:center}
+.ne-w{display:flex;flex-direction:column;align-items:center}
+.ne-w b{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;color:var(--ink);line-height:1.1}
+.ne-w span{font-size:.9rem;color:var(--muted)}
+.ne-op{font-size:2rem;font-weight:800;color:var(--cta-d);line-height:1}
+.ne-logo{height:54px;width:auto}
+@media (max-width:520px){.name-eq{gap:12px}.ne-logo{height:42px}}

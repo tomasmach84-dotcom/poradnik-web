@@ -2,6 +2,9 @@
 
 > Pořadník je služba pro řemeslníky, živnostníky a malé firmy v Česku. Ze sešitu, papírků, Excelu nebo Wordu udělá jednoduchý program pro Windows přesně podle toho, jak zákazník dnes pracuje. Programy vytváří TMAI APPS.
 
+## Název
+Pořadník = pořadí (kdo je na řadě) + pořádek (v papírech).
+
 ## Hlavní myšlenky
 - Program se přizpůsobí řemeslníkovi, ne řemeslník programu.
 - Váš počítač = váš trezor: bez cloudu, bez online účtu, funguje i bez internetu.
